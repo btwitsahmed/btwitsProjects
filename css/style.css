@@ -1,10 +1,12 @@
+/* An @import only works above every other rule. Below :root it was ignored, so Poppins never loaded. */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
 :root {
     --primaryColor: #fff;
     --secondaryColor: #151516;
     --blue: #01959a;
 }
 
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 
 * {
     font-family: "Poppins", sans-serif;
@@ -300,9 +302,9 @@ textarea::placeholder {
     color: #627f80;
 }
 
-input:focus,
-textarea:focus {
-    outline: none;
+:focus-visible {
+    outline: 3px solid var(--secondaryColor);
+    outline-offset: 2px;
 }
 
 input:hover,
@@ -452,7 +454,7 @@ input[type=checkbox] {
 .bout-us  {
     width: 100%;
     height: 350px;
-    background-image: url("file:///C:/xampp/htdocs/media/about.jpg");
+    background-image: url("../media/about.jpg");
 }
 
 .bout-us h1 {
@@ -481,4 +483,65 @@ input[type=checkbox] {
 
 .empty {
     margin-top: 50px;
+}
+
+/* An icon and its word never split over two lines. */
+header li { white-space: nowrap; }
+
+@media (max-width: 1400px) and (min-width: 901px) {
+    header h1 { width: auto; margin-right: auto; }
+    header li { margin: 0 12px; font-size: 18px; }
+    header .btn01 { margin-left: 12px; }
+}
+
+/* Phones and small tablets */
+@media (max-width: 900px) {
+    header {
+        box-sizing: border-box;
+        width: calc(100% - 24px);
+        margin: 12px;
+        padding: 10px 16px;
+        flex-wrap: wrap;
+        gap: 8px;
+        border-radius: 16px;
+    }
+
+    header h1 { width: auto; margin-right: auto; }
+    header h1 img { width: 96px; padding: 0; display: block; }
+    header .btn01 { margin-left: 0; }
+    header ul { order: 1; width: 100%; display: flex; justify-content: space-between; }
+    header li { margin: 0; font-size: 16px; }
+    header li { text-align: center; }
+    header li i { display: block; margin: 0 0 4px; }
+
+    .dest01,
+    .countryInfo section { grid-template-columns: 100%; width: auto; margin: 40px 20px; gap: 20px; }
+    .dest01 .media { order: -1; }
+    .dest01 img { height: 220px; object-fit: cover; }
+    .dest01 img:nth-child(2) { transform: none; margin-left: 2%; }
+    .dest01, .card { text-align: left; }
+    .home02 { padding: 48px 0; }
+    .home02 > p { margin-inline: 20px; }
+    .trips { grid-template-columns: 100%; width: auto; margin: 0 20px; }
+    .countries { grid-template-columns: 1fr 1fr; gap: 16px; width: auto; margin: 24px 20px; }
+    .flag span { width: 40px; }
+    .flag { gap: 8px; }
+
+    .description { padding: 0; }
+    .experience table,
+    .experience table tbody,
+    .experience table tr,
+    .experience table th,
+    .experience table td { display: block; width: auto !important; text-align: left; }
+    .experience table th { padding: 20px 0 8px; }
+    .experience table td { padding: 0 0 16px; }
+    .experience table ul { padding-left: 20px; }
+    .countryInfo img { max-width: 100%; }
+
+    .bout-us { height: auto; padding: 20px; box-sizing: border-box; }
+    .bout-us h1, .bout-us p { margin-left: 0; max-width: none; }
+    footer { box-sizing: border-box; padding: 20px; letter-spacing: 0; }
+    .main { grid-template-columns: 100%; }
+    .links { grid-template-columns: 1fr 1fr; gap: 20px; }
+    .hello { width: calc(100% - 24px); padding: 64px 20px 24px; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; }
 }

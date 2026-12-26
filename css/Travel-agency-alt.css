@@ -167,16 +167,16 @@ input:checked + label .description {
 }
 
 .card[for="c1"] {
-    background-image: url('file:///C:/Amr%20Ehab/xampp/htdocs/media/Trip2.jpg');
+    background-image: url('../media/Trip2.jpg');
 }
 .card[for="c2"] {
-    background-image: url('file:///C:/Amr%20Ehab/xampp/htdocs/media/8th-flare.jpg');
+    background-image: url('../media/8th-flare.jpg');
 }
 .card[for="c3"] {
-    background-image: url('file:///C:/Amr%20Ehab/xampp/htdocs/media/Trip3.jpg');
+    background-image: url('../media/Trip3.jpg');
 }
 .card[for="c4"] {
-    background-image: url('file:///C:/Amr%20Ehab/xampp/htdocs/media/8th-flare.jpg');
+    background-image: url('../media/8th-flare.jpg');
 }
 
 footer {

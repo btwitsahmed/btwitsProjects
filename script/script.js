@@ -51,6 +51,7 @@ function carousel() {
     for (i = 0; i < x.length; i++) {
         x[i].style.display = "none";
     }
+    if (x.length === 0) return; // this page has no slideshow
     myIndex++;
     if (myIndex > x.length) { myIndex = 1 }
     x[myIndex - 1].style.display = "block";
@@ -65,6 +66,7 @@ showSlides();
 function showSlides() {
     let i;
     let slides = document.getElementsByClassName("mySlides");
+    if (slides.length === 0) return;
     let dots = document.getElementsByClassName("dot");
     for (i = 0; i < slides.length; i++) {
         slides[i].style.display = "none";  
@@ -75,6 +77,6 @@ function showSlides() {
         dots[i].className = dots[i].className.replace(" active", "");
     }
     slides[slideIndex-1].style.display = "block";  
-    dots[slideIndex-1].className += " active";
+    if (dots[slideIndex-1]) dots[slideIndex-1].className += " active";
     setTimeout(showSlides, 2000); // Change image every 2 seconds
 }
