@@ -1,0 +1,65 @@
+{
+ "url": "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/visa-guidelines/visa-guideline-detail/egypt",
+ "checked": "2026-12-26",
+ "blocks": [
+  {
+   "type": "text",
+   "text": "You will need to provide original documents and official translations (for documents in languages other than English), as well as copies of the documents for ICA to retain."
+  },
+  {
+   "type": "text",
+   "text": "ICA accepts:"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "Translations provided by the embassy of the country/ place that issued the document"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "Translations produced by a notary public in Singapore or the country/ place that issued the document"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "Privately created translations attested by the embassy of the country/ place that issued the document, or notarised by a notary public in Singapore or the country/ place that issued the document."
+  },
+  {
+   "type": "text",
+   "text": "ICA does not endorse any private translation companies or entities. Insufficient documentation may result in non-acceptance of your application. You may be required to provide additional documents to support your application."
+  },
+  {
+   "type": "text",
+   "text": "To apply for an entry visa for business or social visits, you will need the following documents:"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "Duly completed Form 14A(PDF, 254KB) signed by you. Your visa application shall be made based on the information declared in this form. ICA may request for the form to be submitted."
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "Your recent passport-sized colour photograph taken within the last three months. Please see Photo Guidelines for information on photo requirements."
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "A photocopy of your passport biodata page (valid for at least six months from the date of your entry into Singapore)"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "A completed Form V39A(PDF, 47KB) (Letter of Introduction for Visa Application (LOI)), which may be issued by a local contact* in Singapore."
+  },
+  {
+   "type": "text",
+   "text": "Additional supporting documents may be required on a case-by-case basis."
+  },
+  {
+   "type": "text",
+   "text": "*The local contact must be either a Singapore citizen (SC) or a Singapore permanent resident (PR) who is at least 21 years old with a Singpass account. If you are applying for an entry visa for business visit (attending business negotiations or discussions), the local contact must be acting on behalf of the Singapore-registered business entity. LOIs issued by your Embassy can also be accepted, if you are unable to secure an LOI from a local contact to support your visa application for social and business visits."
+  }
+ ]
+}

@@ -1,8 +1,8 @@
-"""Collect tourist visa requirements from official pages into Scraping/data/<country>.json.
+"""Collect tourist visa requirements from official pages into scraping/data/<country>.json.
 
-    pip install -r Scraping/requirements.txt
-    python Scraping/scrape.py            all countries
-    python Scraping/scrape.py sweden     only one
+    pip install -r scraping/requirements.txt
+    python scraping/scrape.py            all sites
+    python scraping/scrape.py sweden     only one
 
 The website reads the saved files, so visitors never wait for an embassy's site.
 When a page fails or looks wrong, the last good file is kept and the reason is printed.
@@ -10,39 +10,23 @@ When a page fails or looks wrong, the last good file is kept and the reason is p
 import json
 import re
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
 
 import requests
 from bs4 import BeautifulSoup, NavigableString
 
-DATA = Path(__file__).resolve().parent / "data"
+HERE = Path(__file__).resolve().parent
+DATA = HERE / "data"
 
-# area: the part of the page to read, as a CSS selector.
-# keep: optional (start, end) patterns. Only the lines from a start up to its end are kept.
-SOURCES = {
-    "canada": {
-        "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/apply-visitor-visa.html",
-        "area": "main",
-        # The page shows each visitor a different list. See drop_other_purposes().
-        "purpose": "To visit as a tourist",
-        "keep": [(r"Gather your required documents", r"Check if your local"), (r"Travel documents", r"Where are you applying"), (r"Gather the rest", r"Pay your fees")],
-    },
-    "sweden": {
-        "url": "https://www.swedenabroad.se/en/about-sweden-non-swedish-citizens/egypt/going-to-sweden/visiting-sweden/tourist-visit/",
-        "area": ".article-page__body",
-    },
-    "thailand": {
-        "url": "https://cairo.thaiembassy.org/en/page/68399-visa-application?menu=5d81bfb415e39c24dc003581",
-        "area": "table",
-    },
-    "china": {
-        "url": "https://eg.china-embassy.gov.cn/eng/ywzn/lsyw/bszn/1/201810/t20181031_7257780.htm",
-        "area": "#News_Body_Txt_A",
-        # The page covers 16 kinds of visa. L is the tourist one.
-        "keep": [(r"Here are the documents", r"3\.\s*Qualification"), (r"L\s+Foreigners", r"M\s+Foreigners"), (r"Special Reminder", r"Important instruction")],
-    },
-}
+# What to read from each site. The country pages read this file too, for the link to the official page.
+#   area     the part of the page to read, as a CSS selector
+#   keep     (start, end) patterns. Only the lines from a start up to its end are kept
+#   purpose  canada.ca only, see drop_other_purposes()
+#   lines    the page breaks its lines by hand, see join_lines()
+#   step     Australia only, see read_embedded_step()
+SOURCES = json.loads((HERE / "sources.json").read_text(encoding="utf-8"))
 HEADINGS = ["h1", "h2", "h3", "h4", "h5", "h6"]
 BLOCKS = HEADINGS + ["p", "li", "td", "th", "dt", "summary"]
 
@@ -65,7 +49,9 @@ def read_blocks(area):
         if not text:
             continue
         bold = tidy("".join(s for s in own if s.find_parent(["strong", "b"])))
-        if tag.name == "li":
+        # Some sites wrap each list item's text in a paragraph: <li><p>text</p></li>.
+        wraps = tag.name == "p" and tag.parent.name == "li" and not tidy("".join(tag.parent.find_all(string=True, recursive=False))) and tag.parent.find(True) is tag
+        if tag.name == "li" or wraps:
             depth = len([p for p in tag.parents if p.name in ("ul", "ol") and area in p.parents])
             block = {"type": "item", "depth": max(depth, 1), "text": text}
         elif tag.name in HEADINGS or tag.name == "dt" or bold == text:
@@ -94,6 +80,46 @@ def drop_other_purposes(page, purpose):
             part.decompose()
 
 
+def join_lines(area):
+    """The EU list was pasted from a PDF: every printed line ends in <br>, even mid-sentence, and bullets are typed
+    characters. Join the broken sentences and turn the bullets into real list items."""
+    lines = []
+    for paragraph in area.find_all("p"):
+        for line in map(tidy, paragraph.get_text().split("\n")):
+            if not line:
+                continue
+            starts = re.match(r"\uf02d|\([a-z]\) |[0-9]+\. |[IV]+\. ", line)
+            if starts or not lines or lines[-1][-1] in ".:;" or re.match(r"[0-9]+\. ", lines[-1]):
+                lines.append(line)
+            else:
+                lines[-1] += " " + line
+    blocks = []
+    for line in lines:
+        if line[0] == "\uf02d":
+            blocks.append({"type": "item", "depth": 1, "text": line[1:].strip()})
+        else:
+            kind = "heading" if re.match(r"([0-9]+|[IV]+)\. ", line) else "text"
+            blocks.append({"type": kind, "text": line})
+    return blocks
+
+
+def read_embedded_step(area, title):
+    """Australia's page is built in the browser from JSON kept in a hidden field. Find one step of its guide and
+    turn it back into HTML."""
+    def to_html(step):
+        inner = "".join(map(to_html, step.get("steps") or []))
+        if not inner and not step.get("description"):
+            return ""  # the site keeps some empty steps
+        return f"<h3>{step['title']}</h3>{step.get('description') or ''}{inner}"
+
+    try:
+        steps = json.loads(area["value"])["applicant"]["stepGuide"]["steps"]
+        step = next(s for s in steps if tidy(s["title"]) == title)
+    except (KeyError, ValueError, StopIteration) as error:
+        raise ScrapeError(f"the step {title!r} is gone, so the page has probably changed") from error
+    return BeautifulSoup("".join(map(to_html, step["steps"])), "html.parser")
+
+
 def keep_parts(blocks, parts):
     kept = []
     for start, end in parts:
@@ -118,7 +144,9 @@ def parse(html, source):
     area = page.select_one(source["area"])
     if area is None:
         raise ScrapeError(f"nothing matches {source['area']!r}, so the page has probably changed")
-    blocks = read_blocks(area)
+    if "step" in source:
+        area = read_embedded_step(area, source["step"])
+    blocks = join_lines(area) if source.get("lines") else read_blocks(area)
     if "keep" in source:
         blocks = keep_parts(blocks, source["keep"])
     # A list inside a layout list starts deeper than 1. Move everything up so each list starts at 1.
@@ -157,9 +185,11 @@ def main():
     if unknown:
         sys.exit(f"Unknown: {', '.join(unknown)}. Choose from {', '.join(SOURCES)}.")
     failed = False
-    for country in countries:
+    with ThreadPoolExecutor() as pool:  # all sites at once; each gets only one request
+        jobs = {country: pool.submit(scrape, country) for country in countries}
+    for country, job in jobs.items():
         try:
-            print(f"{country}: saved {scrape(country)} lines")
+            print(f"{country}: saved {job.result()} lines")
         except ScrapeError as error:
             failed = True
             old = "kept the last good copy" if (DATA / f"{country}.json").exists() else "nothing saved yet"

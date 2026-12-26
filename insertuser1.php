@@ -35,8 +35,8 @@ if (mysqli_query($conn, $sql)) {
     $sql2 = "INSERT INTO account (user_id, username, password) VALUES ('$userId', '$username', '$hashedPassword')";
 
     if (mysqli_query($conn, $sql2)) {
-        // Redirect to index.html with a success parameter
-        header('Location: index.html?status=success');
+        // Redirect to index.php with a success parameter
+        header('Location: index.php?status=success');
         exit();
     } else {
         echo "Error: " . $sql2 . "<br>" . mysqli_error($conn);

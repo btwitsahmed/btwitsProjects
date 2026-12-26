@@ -553,3 +553,8 @@ header li { white-space: nowrap; }
 .experience table th { padding-right: 16px; text-align: left; }
 footer { box-sizing: border-box; }
 .experience td a { color: #00676b; }
+
+@media (max-width: 600px) {
+    .countries { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .countries .flag h3 { font-size: 1rem; margin-left: 8px; margin-right: 0; }
+}

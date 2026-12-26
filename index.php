@@ -28,7 +28,7 @@
                 <ul>
                     <li>
                         <i class="fa fa-house"></i>
-                        <a href="index.html">Home</a>
+                        <a href="index.php">Home</a>
                     </li>
     
                     <li>
@@ -47,7 +47,7 @@
                 </ul>
     
                 <a href="signin-up (2).html"><button class="btn01" id="sign">User</button></a>
-                <a href="Admin_form_tryout.html"><button class="btn01" id="sign">Admin</button></a>
+                <a href="admin/Admin_form_tryout.html"><button class="btn01" id="sign">Admin</button></a>
             </header>
 
             <section-1 class="home">
@@ -119,79 +119,21 @@
                 <h1>Countries</h1>
                 <p>Current Available Destinations That You Can Visit.</p>
     
-                <div class="countries">
-                    <a class="flag" href="Canada2.php">
-                        <span class="fi fi-ca"></span>
-                        <h3>Canada</h3>
+<?php
+$countries = json_decode(file_get_contents(__DIR__ . '/countries.json'), true);
+// The first four are always shown. "See More" opens the rest.
+foreach ([array_slice($countries, 0, 4), array_slice($countries, 4)] as $i => $group):
+?>
+                <div class="countries"<?= $i ? ' id="moreCountries"' : '' ?>>
+<?php foreach ($group as $slug => $country): ?>
+                    <a class="flag" href="country.php?name=<?= $slug ?>">
+                        <span class="fi fi-<?= $country['flag'] ?>"></span>
+                        <h3><?= $country['name'] ?></h3>
                     </a>
-                    <a class="flag" href="thailand.php">
-                        <span class="fi fi-th"></span>
-                        <h3>Thailand</h3>
-                    </a>
-                    <a class="flag" href="Sweden.php">
-                        <span class="fi fi-se"></span>
-                        <h3>Sweden</h3>
-                    </a>
-                    <a class="flag" href="china.php">
-                        <span class="fi fi-cn"></span>
-                        <h3>China</h3>
-                    </a>                   
+<?php endforeach ?>
                 </div>
-                
-                <div class="countries" id="moreCountries">
-                    <a class="flag" href="#">
-                        <span class="fi fi-bs"></span>
-                        <h3>Bahamas</h3>
-                    </a>
-                    <a class="flag" href="#">
-                        <span class="fi fi-qa"></span>
-                        <h3>Qatar</h3>
-                    </a>
-                    <a class="flag" href="#">
-                        <span class="fi fi-ua"></span>
-                        <h3>Ukraine</h3>
-                    </a>
-                    <a class="flag" href="#">
-                        <span class="fi fi-tn"></span>
-                        <h3>Tunisia</h3>
-                    </a>
-                    
-                    <a class="flag" href="#">
-                        <span class="fi fi-au"></span>
-                        <h3>Australia</h3>
-                    </a>
-                    <a class="flag" href="#">
-                        <span class="fi fi-at"></span>
-                        <h3>Austria</h3>
-                    </a>
-                    <a class="flag" href="#">
-                        <span class="fi fi-br"></span>
-                        <h3>Brazil</h3>
-                    </a>
-                    <a class="flag" href="#">
-                        <span class="fi fi-fi"></span>
-                        <h3>Finland</h3>
-                    </a>
-                  
-                    <a class="flag" href="#">
-                        <span class="fi fi-gr"></span>
-                        <h3>Greece</h3>
-                    </a>
-                    <a class="flag" href="#">
-                        <span class="fi fi-no"></span>
-                        <h3>Norway</h3>
-                    </a>
-                    <a class="flag" href="#">
-                        <span class="fi fi-ar"></span>
-                        <h3>Argentina</h3>
-                    </a>
-                    <a class="flag" href="#">
-                        <span class="fi fi-be"></span>
-                        <h3>Belgium</h3>
-                    </a>
-                   
-                </div>
-    
+<?php endforeach ?>
+
                 <button style="color: #01959a;" class="btn01" id="more">See More</button>
     
             </div>

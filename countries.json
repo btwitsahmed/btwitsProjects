@@ -1,0 +1,142 @@
+{
+  "canada": {
+    "name": "Canada",
+    "flag": "ca",
+    "source": "canada",
+    "photos": [
+      "toronto.jpg",
+      "nature_canada.jpg"
+    ],
+    "map": "Canadian embassy location .png",
+    "appointments": [
+      "09:00 am till 10:00 am, Thursday",
+      "11:00 am till 12:00 pm, Thursday",
+      "01:00 pm till 02:00 am, Thursday"
+    ],
+    "highlights": [
+      "Be captivated by the grandeur of the towering peaks and breathtaking valleys of the Canadian Rockies",
+      "Enjoy sweeping vistas of Canada's diverse natural scenery as you traverse Banff National Park",
+      "Take a leisurely boat cruise on the serene waters of Lake Minnewanka",
+      "Ascend aboard the Banff Gondola for panoramic views reaching the summit of Sulphur Mountain",
+      "Immerse yourself in the beauty of the picturesque Bow Falls"
+    ]
+  },
+  "thailand": {
+    "name": "Thailand",
+    "flag": "th",
+    "source": "thailand",
+    "photos": [
+      "Thailand.jpg"
+    ],
+    "map": "Thailand embassy location .png",
+    "appointments": []
+  },
+  "sweden": {
+    "name": "Sweden",
+    "flag": "se",
+    "source": "sweden",
+    "photos": [
+      "Sweden.jpg"
+    ],
+    "map": "Swedish embassy location .png",
+    "appointments": []
+  },
+  "china": {
+    "name": "China",
+    "flag": "cn",
+    "source": "china",
+    "appointments": [
+      "09:00 am till 10:00 am, Thursday",
+      "11:00 am till 12:00 pm, Thursday",
+      "01:00 pm till 02:00 am, Thursday"
+    ]
+  },
+  "united-kingdom": {
+    "name": "United Kingdom",
+    "flag": "gb",
+    "source": "united-kingdom"
+  },
+  "australia": {
+    "name": "Australia",
+    "flag": "au",
+    "source": "australia"
+  },
+  "singapore": {
+    "name": "Singapore",
+    "flag": "sg",
+    "source": "singapore"
+  },
+  "austria": {
+    "name": "Austria",
+    "flag": "at",
+    "source": "schengen",
+    "note": "This is the EU's list for people applying in Egypt, and Austria uses it. Every Schengen application also needs the application form, your passport, a photo and travel medical insurance. The embassy can ask for more."
+  },
+  "belgium": {
+    "name": "Belgium",
+    "flag": "be",
+    "source": "schengen",
+    "note": "This is the EU's list for people applying in Egypt, and Belgium uses it. Every Schengen application also needs the application form, your passport, a photo and travel medical insurance. The embassy can ask for more."
+  },
+  "czechia": {
+    "name": "Czechia",
+    "flag": "cz",
+    "source": "schengen",
+    "note": "This is the EU's list for people applying in Egypt, and Czechia uses it. Every Schengen application also needs the application form, your passport, a photo and travel medical insurance. The embassy can ask for more."
+  },
+  "finland": {
+    "name": "Finland",
+    "flag": "fi",
+    "source": "schengen",
+    "note": "This is the EU's list for people applying in Egypt, and Finland uses it. Every Schengen application also needs the application form, your passport, a photo and travel medical insurance. The embassy can ask for more."
+  },
+  "france": {
+    "name": "France",
+    "flag": "fr",
+    "source": "schengen",
+    "note": "This is the EU's list for people applying in Egypt, and France uses it. Every Schengen application also needs the application form, your passport, a photo and travel medical insurance. The embassy can ask for more.",
+    "photos": [
+      "Paris1.jpg",
+      "Paris2.jpg"
+    ]
+  },
+  "germany": {
+    "name": "Germany",
+    "flag": "de",
+    "source": "schengen",
+    "note": "This is the EU's list for people applying in Egypt, and Germany uses it. Every Schengen application also needs the application form, your passport, a photo and travel medical insurance. The embassy can ask for more."
+  },
+  "greece": {
+    "name": "Greece",
+    "flag": "gr",
+    "source": "schengen",
+    "note": "This is the EU's list for people applying in Egypt, and Greece uses it. Every Schengen application also needs the application form, your passport, a photo and travel medical insurance. The embassy can ask for more."
+  },
+  "italy": {
+    "name": "Italy",
+    "flag": "it",
+    "source": "schengen",
+    "note": "This is the EU's list for people applying in Egypt, and Italy uses it. Every Schengen application also needs the application form, your passport, a photo and travel medical insurance. The embassy can ask for more.",
+    "photos": [
+      "3.jpg"
+    ]
+  },
+  "netherlands": {
+    "name": "Netherlands",
+    "flag": "nl",
+    "source": "schengen",
+    "note": "This is the EU's list for people applying in Egypt, and the Netherlands uses it. Every Schengen application also needs the application form, your passport, a photo and travel medical insurance. The embassy can ask for more."
+  },
+  "norway": {
+    "name": "Norway",
+    "flag": "no",
+    "source": "schengen",
+    "note": "This is the EU's list for people applying in Egypt, and Norway uses it. Every Schengen application also needs the application form, your passport, a photo and travel medical insurance. The embassy can ask for more."
+  },
+  "spain": {
+    "name": "Spain",
+    "flag": "es",
+    "source": "schengen",
+    "note": "This is the EU's list for people applying in Egypt, and Spain uses it. Every Schengen application also needs the application form, your passport, a photo and travel medical insurance. The embassy can ask for more."
+  }
+}

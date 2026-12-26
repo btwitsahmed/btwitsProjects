@@ -29,7 +29,7 @@ if ($row = $result->fetch_assoc()) {
         $_SESSION['username'] = $user;
         
         // Redirect to homepage or any other secured page
-        header("Location: index.html");
+        header("Location: index.php");
         exit(); // Ensure script stops executing after redirection
     } else {
         echo "Login failed. Invalid username or password.";

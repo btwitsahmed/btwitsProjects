@@ -1,0 +1,82 @@
+{
+  "canada": {
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/apply-visitor-visa.html",
+    "area": "main",
+    "purpose": "To visit as a tourist",
+    "keep": [
+      [
+        "Gather your required documents",
+        "Check if your local"
+      ],
+      [
+        "Travel documents",
+        "Where are you applying"
+      ],
+      [
+        "Gather the rest",
+        "Pay your fees"
+      ]
+    ]
+  },
+  "thailand": {
+    "url": "https://cairo.thaiembassy.org/en/page/68399-visa-application?menu=5d81bfb415e39c24dc003581",
+    "area": "table"
+  },
+  "sweden": {
+    "url": "https://www.swedenabroad.se/en/about-sweden-non-swedish-citizens/egypt/going-to-sweden/visiting-sweden/tourist-visit/",
+    "area": ".article-page__body"
+  },
+  "china": {
+    "url": "https://eg.china-embassy.gov.cn/eng/ywzn/lsyw/bszn/1/201810/t20181031_7257780.htm",
+    "area": "#News_Body_Txt_A",
+    "keep": [
+      [
+        "Here are the documents",
+        "3\\.\\s*Qualification"
+      ],
+      [
+        "L\\s+Foreigners",
+        "M\\s+Foreigners"
+      ],
+      [
+        "Special Reminder",
+        "Important instruction"
+      ]
+    ]
+  },
+  "united-kingdom": {
+    "url": "https://www.gov.uk/government/publications/visitor-visa-guide-to-supporting-documents/guide-to-supporting-documents-visiting-the-uk",
+    "area": ".govspeak",
+    "keep": [
+      [
+        "To visit the UK, you need",
+        "5\\. Visiting for business"
+      ]
+    ]
+  },
+  "australia": {
+    "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600/tourist-stream-overseas",
+    "area": "input[id$=PageSchemaHiddenField_Input]",
+    "step": "Gather your documents"
+  },
+  "singapore": {
+    "url": "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/visa-guidelines/visa-guideline-detail/egypt",
+    "area": "#documents-required-panel"
+  },
+  "schengen": {
+    "url": "https://mzv.gov.cz/cairo/en/visa_and_consular_information/short_term_visa/amended_harmonised_list_of_documents_for_1/index.html",
+    "label": "Czech embassy in Cairo",
+    "area": ".article_body",
+    "lines": true,
+    "keep": [
+      [
+        "I\\. General",
+        "II\\. Documents"
+      ],
+      [
+        "1\\. Tourism",
+        "2\\. Business"
+      ]
+    ]
+  }
+}
