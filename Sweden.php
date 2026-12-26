@@ -8,7 +8,7 @@ session_start()
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Document</title>
+        <title>Sweden | Safarny</title>
         <link rel="stylesheet" href="css/style.css">
 
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
@@ -25,7 +25,7 @@ session_start()
         <div id="blur">
 
             <header>
-                <h1><img src="/media/SAFARNY.png" alt="Logo" class="navbar-logo"></h1>
+                <h1><img src="media/SAFARNY.png" alt="Logo" class="navbar-logo"></h1>
     
                 <ul>
                     <li>
@@ -35,12 +35,12 @@ session_start()
     
                     <li>
                         <i class="fa fa-briefcase"></i>
-                        <a href="/Service.html">Services</a>
+                        <a href="Service.html">Services</a>
                     </li>
     
                     <li>
                         <i class="fa fa-circle-info"></i>
-                        <a href="/About.html">About</a>
+                        <a href="About.html">About</a>
                     </li>
                     <li>
                         <i class="fa-solid fa-address-book"></i>
@@ -64,79 +64,12 @@ session_start()
                     </div> -->
 
                     <div class="description">
-                        <h4>Embark on a scenic boat tour through the striking Nærøyfjord and travel along the steep
-                            Flåm
-                            Railway. Join this self-guided day tour to marvel at the natural beauty of Norway's
-                            fjord
-                            landscape.</h4>
                         <div class="experience">
                             <table>
                                 <tr>
-                                    <th>Highlights</th>
-                                    <td>
-                                        <ul>
-                                            <li>Marvel at the incredible hanging valleys and towering mountains of
-                                                Nærøyfjord</li>
-                                            <li>Admire panoramic views of Norway's natural scenery as you ride
-                                                toward
-                                                Voss
-                                            </li>
-                                            <li>Hop on a modern electric boat to enjoy a relaxing and scenic fjord
-                                                cruise
-                                            </li>
-                                            <li>Ride aboard the famously steep Flåm Railway all the way to the town
-                                                of
-                                                Myrdal</li>
-                                            <li>Seize the opportunity observe the Kjosfossen Waterfall from a close
-                                                distance
-                                            </li>
-                                        </ul>
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <th>Important Information</th>
-                                    <td>
-                                        What to bring:
-                                        <ul>
-                                            <li>Comfortable shoes</li>
-                                            <li>Weather-appropriate clothing</li>
-                                        </ul>
-                                        Know before you go:
-                                        <ul>
-                                            <li>This self-guided tour will take place rain or shine</li>
-                                        </ul>
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <th>Full Description</th>
-                                    <td>
-                                    <?php
-            $output = exec('python C:\\Xampp\\htdocs\\Scraping\\sweden.py');
-        
-            $conn = mysqli_connect("localhost", "root", "", "safarnydb");
-        
-            if (!$conn) {
-                die("Connection failed: " . mysqli_connect_error());
-            }
-        
-            $stmt = "SELECT requirements FROM visa_requirments WHERE country_id = 3";
-            $result = mysqli_query($conn, $stmt);
-        
-            if ($result) {
-                $row = mysqli_fetch_array($result);
-                if ($row) {
-                    echo "Requirements: " . $row['requirements'];
-                } else {
-                    echo "No requirements found.";
-                }
-            } else {
-                echo "Error executing query: " . mysqli_error($conn);
-            }
-        
-            mysqli_close($conn);
-        ?>
+                                    <th>Visa requirements</th>
+                                    <td colspan="2">
+                                    <?php require_once __DIR__ . '/visa_requirements.php'; show_visa_requirements('sweden'); ?>
 
                                 </tr>
                                 <tr>
@@ -144,7 +77,7 @@ session_start()
                                     <td>
                                         No Available Appointments
                                     </td>
-                                    <td><img src="/media/Swedish%20embassy%20location%20.png" class="image"></td>
+                                    <td><img src="media/Swedish%20embassy%20location%20.png" class="image"></td>
                                 </tr>
                             </table>
                         </div>
@@ -171,7 +104,7 @@ session_start()
                 <div class="f01">
                     <div class="main">
                         <div class="title">
-                            <h1><img src="/media/SAFARNYwi.png" alt="Logo" class="navbar-logo"></h1>
+                            <h1><img src="media/SAFARNYwi.png" alt="Logo" class="navbar-logo"></h1>
                             <p>Choose your favorite destination</p>
                         </div>
     

@@ -4,7 +4,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Document</title>
+        <title>Canada | Safarny</title>
         <link rel="stylesheet" href="css/style.css">
 
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
@@ -21,7 +21,7 @@
         <div id="blur">
 
             <header>
-                <h1><img src="/media/SAFARNY.png" alt="Logo" class="navbar-logo"></h1>
+                <h1><img src="media/SAFARNY.png" alt="Logo" class="navbar-logo"></h1>
     
                 <ul>
                     <li>
@@ -31,12 +31,12 @@
     
                     <li>
                         <i class="fa fa-briefcase"></i>
-                        <a href="/Service.html">Services</a>
+                        <a href="Service.html">Services</a>
                     </li>
     
                     <li>
                         <i class="fa fa-circle-info"></i>
-                        <a href="/About.html">About</a>
+                        <a href="About.html">About</a>
                     </li>
                     <li>
                         <i class="fa-solid fa-address-book"></i>
@@ -48,7 +48,7 @@
             </header>
 
             <div class="countryInfo">
-                <h1>Canda</h1>
+                <h1>Canada</h1>
 
                 <section>
                     <!-- <div class="country01">
@@ -59,64 +59,26 @@
                     </div> -->
 
                     <div class="description">
-                        <h4>Embark on a scenic boat tour through the striking Nærøyfjord and travel along the steep
-                            Flåm
-                            Railway. Join this self-guided day tour to marvel at the natural beauty of Norway's
-                            fjord
-                            landscape.</h4>
                         <div class="experience">
                             <table>
                                 <tr>
                                     <th>Highlights</th>
                                     <td>
-                                    <li>Be captivated by the grandeur of the towering peaks and breathtaking valleys of the Canadian Rockies</li>
+                                    <ul>
+                        <li>Be captivated by the grandeur of the towering peaks and breathtaking valleys of the Canadian Rockies</li>
                         <li>Enjoy sweeping vistas of Canada's diverse natural scenery as you traverse Banff National Park</li>
                         <li>Take a leisurely boat cruise on the serene waters of Lake Minnewanka</li>
                         <li>Ascend aboard the Banff Gondola for panoramic views reaching the summit of Sulphur Mountain</li>
                         <li>Immerse yourself in the beauty of the picturesque Bow Falls</li>
-                    
+                                    </ul>
                                     </td>
                                 </tr>
 
                                 <tr>
-                                <th>Essential Details</th>
-<td>
-    <ul>
-    Requirements: 
-    Tourist Identity document Documents we accept: passports (regular, official or diplomatic) from most countries <br>
-
-</td>
-
-                                <tr>
-                                    <th>Full Description</th>
-                                    <td>
+                                    <th>Visa requirements</th>
+                                    <td colspan="2">
                                   
-                                  <?php
-                                  // problem is in the td when inspecting element its limtied, lazem nzbot width css
-            $output = exec("python C:\\Xampp\\htdocs\\Scraping\\canada.py");
-        
-            $conn = mysqli_connect("localhost", "root", "", "safarnydb");
-        
-            if (!$conn) {
-                die("Connection failed: " . mysqli_connect_error());
-            }
-        
-            $stmt = "SELECT requirements FROM visa_requirments WHERE country_id = 2";
-            $result = mysqli_query($conn, $stmt);
-        
-            if ($result) {
-                $row = mysqli_fetch_array($result);
-                if ($row) {
-                    echo " " . $row['requirements'];
-                } else {
-                    echo "No requirements found.";
-                }
-            } else {
-                echo "Error executing query: " . mysqli_error($conn);
-            }
-        
-            mysqli_close($conn);
-        ?>   
+                                  <?php require_once __DIR__ . '/visa_requirements.php'; show_visa_requirements('canada'); ?>   
                                     </td>
                                 </tr>
                                 <tr>
@@ -128,7 +90,7 @@
                                         <br>
                                         Slot (3) &nbsp;&nbsp; 01:00 pm Till 02:00am &nbsp;&nbsp;Thursday<br>
                                     </td>
-                                    <td><img src="/media/Canadian embassy location .png" class="image"></td>
+                                    <td><img src="media/Canadian embassy location .png" class="image"></td>
                                 </tr>
                             </table>
                         </div>
@@ -157,7 +119,7 @@
                 <div class="f01">
                     <div class="main">
                         <div class="title">
-                            <h1><img src="/media/SAFARNYwi.png" alt="Logo" class="navbar-logo"></h1>
+                            <h1><img src="media/SAFARNYwi.png" alt="Logo" class="navbar-logo"></h1>
                             <p>Choose your favorite destination</p>
                         </div>
     

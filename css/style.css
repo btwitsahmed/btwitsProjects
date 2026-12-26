@@ -545,3 +545,11 @@ header li { white-space: nowrap; }
     .links { grid-template-columns: 1fr 1fr; gap: 20px; }
     .hello { width: calc(100% - 24px); padding: 64px 20px 24px; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; }
 }
+
+/* Scraped visa requirements inside the country pages */
+.experience td h3 { margin: 24px 0 4px; font-size: 1.05rem; }
+.experience td p { margin: 0 0 8px; }
+.experience table td { overflow-wrap: anywhere; text-align: left; }
+.experience table th { padding-right: 16px; text-align: left; }
+footer { box-sizing: border-box; }
+.experience td a { color: #00676b; }

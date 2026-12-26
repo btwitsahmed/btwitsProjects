@@ -1,0 +1,289 @@
+{
+ "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/apply-visitor-visa.html",
+ "checked": "2026-12-26",
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "Gather your required documents"
+  },
+  {
+   "type": "text",
+   "text": "All applicants need to include"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "a digital copy of your valid (not expired) passport or travel document"
+  },
+  {
+   "type": "item",
+   "depth": 2,
+   "text": "Your passport or travel document should be valid for at least 6 months from the date you plan to travel. If you need to renew your passport, do it before you apply for your visa."
+  },
+  {
+   "type": "heading",
+   "text": "Details to include"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "A clear, colour copy of your valid passport or travel document that you’ll use to travel to Canada"
+  },
+  {
+   "type": "text",
+   "text": "If you have a passport, you must provide a copy of"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "the page that shows your birth date and country or territory of origin"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "any pages with stamps, visas or markings"
+  },
+  {
+   "type": "text",
+   "text": "If you have a travel document, it must be issued by a government and include your"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "name"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "date of birth"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "document number"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "citizenship or residence status"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "photo"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "expiry date (if applicable)"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "a letter that authorizes a minor child to travel to Canada (if applicable)"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "You may need to include other documents, depending on whether the minor child travels alone or not."
+  },
+  {
+   "type": "text",
+   "text": "When you apply online, you’ll get a personalized document checklist in the portal. Make sure you provide all the documents listed on the checklist."
+  },
+  {
+   "type": "heading",
+   "text": "Travel documents"
+  },
+  {
+   "type": "heading",
+   "text": "Documents we accept:"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "passports (regular, official or diplomatic) from most countries (see exceptions below)"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "alien passport for stateless persons"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "US Permit to Re-Enter (Form I-327)"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "US Refugee Travel Document (Form I-571)"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "other refugee travel documents for non-citizens"
+  },
+  {
+   "type": "heading",
+   "text": "Documents we don’t accept:"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "any passport issued by Somalia"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "non-machine-readable passports issued by the Czech Republic"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "temporary passports issued by the Republic of South Africa"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "provisional passports issued by Venezuela"
+  },
+  {
+   "type": "heading",
+   "text": "Gather the rest of the documents you might need"
+  },
+  {
+   "type": "text",
+   "text": "Your document checklist may include supporting documents such as the following:"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "Use of a representative (IMM 5476) (if using an authorized representative)"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "Authority to Release Personal Information to a Designated Individual (IMM 5475) form (if authorizing information from your case file to be released to someone other than yourself)"
+  },
+  {
+   "type": "text",
+   "text": "Recommended documents"
+  },
+  {
+   "type": "heading",
+   "text": "Travel history"
+  },
+  {
+   "type": "text",
+   "text": "If you’ve travelled to Canada or to other countries, this can show that you’ve been able to get a visa in the past."
+  },
+  {
+   "type": "text",
+   "text": "Proof of this includes copies of previous visas in your passport."
+  },
+  {
+   "type": "text",
+   "text": "Details to include"
+  },
+  {
+   "type": "text",
+   "text": "Include a clear copy of 1 or more of the following:"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "your previous passports and/or visas (used within the last 10 years to travel outside your country)"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "entry and exit stamps"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "study and/or work permits that indicate your duration outside of your country"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "expired or valid visas"
+  },
+  {
+   "type": "text",
+   "text": "Submit this document with your visa application"
+  },
+  {
+   "type": "heading",
+   "text": "Itinerary"
+  },
+  {
+   "type": "text",
+   "text": "Documents that show how long you plan to stay and what you’ll do in Canada."
+  },
+  {
+   "type": "text",
+   "text": "Details to include"
+  },
+  {
+   "type": "text",
+   "text": "Include copies of any of the following:"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "flight details"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "proof of accommodation"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "registration for an event"
+  },
+  {
+   "type": "text",
+   "text": "Submit these with your visa application."
+  },
+  {
+   "type": "heading",
+   "text": "Bank account statement"
+  },
+  {
+   "type": "text",
+   "text": "This can help us understand if you have enough money to support yourself during your stay in Canada."
+  },
+  {
+   "type": "text",
+   "text": "Details to include"
+  },
+  {
+   "type": "text",
+   "text": "Bank name and contact This allows us to contact your bank or financial institution with questions."
+  },
+  {
+   "type": "text",
+   "text": "Proof it is your account Your name and address on the statement show that the account is yours."
+  },
+  {
+   "type": "text",
+   "text": "Account details At least 6 months of account details, including balances, helps us understand your financial situation."
+  },
+  {
+   "type": "text",
+   "text": "Submit these with your visa application."
+  },
+  {
+   "type": "heading",
+   "text": "Copy of your current immigration status"
+  },
+  {
+   "type": "text",
+   "text": "If your country or territory of residence differs from the country or territory of citizenship listed on your passport, you must provide proof of legal status in your country or territory of residence."
+  }
+ ]
+}
