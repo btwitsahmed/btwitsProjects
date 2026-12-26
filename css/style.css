@@ -556,5 +556,7 @@ footer { box-sizing: border-box; }
 
 @media (max-width: 600px) {
     .countries { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .countries .flag h3 { font-size: 1rem; margin-left: 8px; margin-right: 0; }
+    .countries .flag { grid-template-columns: 32px minmax(0, 1fr); gap: 8px; padding: 10px 8px; box-sizing: border-box; }
+    .countries .flag span { width: 32px; }
+    .countries .flag h3 { font-size: 0.875rem; margin: 0; padding: 0; }
 }
