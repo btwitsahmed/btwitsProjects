@@ -1,5 +1,6 @@
 <?php
 // One page for every country: country.php?name=canada. The countries are listed in countries.json.
+require_once __DIR__ . '/includes/session.php';
 require_once __DIR__ . '/visa_requirements.php';
 $countries = json_decode(file_get_contents(__DIR__ . '/countries.json'), true);
 $slug = $_GET['name'] ?? '';
@@ -7,7 +8,6 @@ $country = is_string($slug) ? ($countries[$slug] ?? null) : null;
 if ($country === null) {
     http_response_code(404);
 }
-$e = fn(string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
 $title = $country['name'] ?? 'Country not found';
 ?>
 <!DOCTYPE html>
@@ -16,7 +16,7 @@ $title = $country['name'] ?? 'Country not found';
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title><?= $e($title) ?> | Safarny</title>
+        <title><?= e($title) ?> | Safarny</title>
         <link rel="stylesheet" href="css/style.css">
 
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
@@ -56,11 +56,11 @@ $title = $country['name'] ?? 'Country not found';
                     </li>
                 </ul>
     
-                <a href="signin-up.php"><button class="btn01" id="sign">User</button></a>
-                <a href="admin/Admin_form_tryout.html"><button class="btn01" id="sign">Admin</button></a>            </header>
+                <a href="signin-up.php"><button class="btn01" id="sign"><?= e($_SESSION['username'] ?? 'User') ?></button></a>
+                <a href="admin/login.php"><button class="btn01" id="sign">Admin</button></a>            </header>
 
             <div class="countryInfo">
-                <h1><?php if ($country): ?><span class="fi fi-<?= $e($country['flag']) ?>"></span> <?php endif ?><?= $e($title) ?></h1>
+                <h1><?php if ($country): ?><span class="fi fi-<?= e($country['flag']) ?>"></span> <?php endif ?><?= e($title) ?></h1>
 <?php if (!$country): ?>
                 <p>We don't have this country. <a href="index.php#cntry">See all countries</a>.</p>
 <?php else: ?>
@@ -75,7 +75,7 @@ $title = $country['name'] ?? 'Country not found';
                                     <td colspan="2">
                                         <ul>
 <?php foreach ($country['highlights'] as $highlight): ?>
-                                            <li><?= $e($highlight) ?></li>
+                                            <li><?= e($highlight) ?></li>
 <?php endforeach ?>
                                         </ul>
                                     </td>
@@ -85,7 +85,7 @@ $title = $country['name'] ?? 'Country not found';
                                     <th>Visa requirements</th>
                                     <td colspan="2">
 <?php if (!empty($country['note'])): ?>
-                                        <p><?= $e($country['note']) ?></p>
+                                        <p><?= e($country['note']) ?></p>
 <?php endif ?>
                                         <?php show_visa_requirements($country['source']) ?>
 
@@ -96,7 +96,7 @@ $title = $country['name'] ?? 'Country not found';
                                     <th>Appointments</th>
                                     <td>
 <?php foreach ($country['appointments'] as $appointment): ?>
-                                        <p><?= $e($appointment) ?></p>
+                                        <p><?= e($appointment) ?></p>
 <?php endforeach ?>
 <?php if (!$country['appointments']): ?>
                                         No available appointments
@@ -104,7 +104,7 @@ $title = $country['name'] ?? 'Country not found';
                                     </td>
                                     <td>
 <?php if (!empty($country['map'])): ?>
-                                        <img src="media/<?= $e(rawurlencode($country['map'])) ?>" class="image" alt="QR code for the embassy's location">
+                                        <img src="media/<?= e(rawurlencode($country['map'])) ?>" class="image" alt="QR code for the embassy's location">
 <?php endif ?>
                                     </td>
                                 </tr>
@@ -117,7 +117,7 @@ $title = $country['name'] ?? 'Country not found';
                         <div class="slideshow-container">
 <?php foreach ($country['photos'] as $photo): ?>
                             <div class="mySlides fade">
-                                <img src="media/<?= $e(rawurlencode($photo)) ?>" style="width:100%" alt="">
+                                <img src="media/<?= e(rawurlencode($photo)) ?>" style="width:100%" alt="">
                             </div>
 <?php endforeach ?>
                         </div>

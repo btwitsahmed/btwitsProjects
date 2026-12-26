@@ -90,3 +90,7 @@ button {
 button:hover {
     background-color: #017a7d;
 }
+
+.message {
+    color: #ffb4a9;
+}

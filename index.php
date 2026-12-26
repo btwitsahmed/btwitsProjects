@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/includes/session.php' ?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -46,8 +47,8 @@
                     </li>
                 </ul>
     
-                <a href="signin-up (2).html"><button class="btn01" id="sign">User</button></a>
-                <a href="admin/Admin_form_tryout.html"><button class="btn01" id="sign">Admin</button></a>
+                <a href="signin-up.php"><button class="btn01" id="sign"><?= e($_SESSION['username'] ?? 'User') ?></button></a>
+                <a href="admin/login.php"><button class="btn01" id="sign">Admin</button></a>
             </header>
 
             <section-1 class="home">

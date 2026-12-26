@@ -60,3 +60,12 @@ button:hover {
     text-align: center;
     color: var(--blue);
 }
+
+form { margin-top: 40px; }
+label { display: flex; flex-direction: column; gap: 4px; }
+select { padding: 10px; border: 1px solid var(--secondaryColor); border-radius: 5px; background: #fff; }
+.message { padding: 12px 16px; border-radius: 5px; background: #e3f4f4; }
+.rows { overflow-x: auto; }
+.rows table { border-collapse: collapse; width: 100%; }
+.rows th, .rows td { padding: 8px; border-bottom: 1px solid #ddd; text-align: left; vertical-align: top; }
+a.back-button { color: #00676b; }

@@ -449,3 +449,40 @@
         line-height: 24px;
     }
     
+.message, .signed-in { max-width: 600px; margin: 120px auto 0; padding: 12px 16px; border-radius: 8px; background: #fff; text-align: center; }
+.message + .container, .message + .signed-in { margin-top: 20px; }
+
+/* The User and Admin buttons sat on top of each other and covered Contact */
+header { width: calc(100% - 66px); }
+header h1 { width: auto; margin-right: auto; }
+header li { margin: 0 12px; }
+header .btn01 { position: static; margin-left: 12px; }
+
+@media (max-width: 900px) {
+    header { width: calc(100% - 24px); margin: 12px; padding: 10px 16px; flex-wrap: wrap; gap: 8px; border-radius: 16px; }
+    header h1 img { width: 96px; padding: 0; display: block; }
+    header .btn01 { margin-left: 0; }
+    header ul { order: 1; width: 100%; display: flex; justify-content: space-between; }
+    header li { margin: 0; text-align: center; font-size: 16px !important; }
+    header li a { font-size: 16px; }
+    header li i { display: block; margin: 0 0 4px; }
+
+    /* One form at a time, with the switch below it instead of beside it */
+    .message, .signed-in { margin: 160px 12px 0; }
+    .container { width: auto; height: auto; margin: 160px 12px 40px; }
+    .container .form-container { position: static; width: 100%; height: auto; padding: 32px 20px; opacity: 1; transform: none; animation: none; }
+    .form-container form { height: auto; }
+    .container:not(.right-panel-active) .sign-up-container,
+    .container.right-panel-active .sign-in-container { display: none; }
+    .container .overlay-container { position: relative; left: 0; width: 100%; height: auto; transform: none; }
+    .container .overlay { left: 0; width: 100%; height: auto; transform: none; }
+    .container .overlay-panel { position: static; width: 100%; height: auto; padding: 24px; transform: none; }
+    .container:not(.right-panel-active) .overlay-left,
+    .container.right-panel-active .overlay-right { display: none; }
+    .overlay-panel p { margin: 8px 0 16px; }
+    #overlayBtn { inset: 0; width: 100%; height: 100%; transform: none; border: none; border-radius: 0; }
+}
+
+.signed-in { height: auto; margin-top: 160px; padding: 24px; }
+.signed-in p { margin: 0 0 16px; }
+.signed-in button { padding: 10px 24px; border: none; border-radius: 20px; background: var(--grad-clr2); color: #fff; font-weight: 600; cursor: pointer; }

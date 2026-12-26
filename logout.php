@@ -1,8 +1,7 @@
 <?php
-session_start();
-// Destroy the session
-session_destroy();
-// Redirect to the index page after logout
-header("Location: index.php");
-exit();
-?>
+require_once __DIR__ . '/includes/session.php';
+require_own_form();
+
+unset($_SESSION['user_id'], $_SESSION['username']);
+session_regenerate_id(true);
+redirect('index.php');

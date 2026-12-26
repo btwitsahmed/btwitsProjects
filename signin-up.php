@@ -1,64 +1,16 @@
 <?php
-session_start();
-
-// Your database connection setup
-$servername = "localhost"; 
-$username = "root"; 
-$password = ""; 
-$database = "safarnydb"; 
-
-$conn = new mysqli($servername, $username, $password, $database);
-
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
-
-// Handle sign-in logic
-if (isset($_POST['signin'])) {
-    $user = $_POST['username'];
-    $pass = $_POST['password'];
-
-    // Retrieve user data from the database
-    $stmt = $conn->prepare("SELECT id, username, password, subscription FROM users WHERE username = ?");
-    $stmt->bind_param("s", $user);
-    $stmt->execute();
-    $stmt->store_result();
-
-    if ($stmt->num_rows > 0) {
-        $stmt->bind_result($user_id_from_database, $username_from_database, $hashed_password_from_database, $subscription_from_database);
-        $stmt->fetch();
-
-        // Verify the password
-        if (password_verify($pass, $hashed_password_from_database)) {
-            // Set session variables
-            $_SESSION['user_id'] = $user_id_from_database;
-            $_SESSION['username'] = $username_from_database;
-
-            // Redirect to a secured page
-            header("Location: index.php");
-            exit();
-        } else {
-            $error_message = "Invalid username or password";
-        }
-    } else {
-        $error_message = "Invalid username or password";
-    }
-
-    $stmt->close();
-}
-
-// Close the database connection
-$conn->close();
+require_once __DIR__ . '/includes/session.php';
+$message = flash();
+$signup = $_SESSION['signup'] ?? null; // what they typed, when sign-up was refused
+unset($_SESSION['signup']);
 ?>
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign in || Sign up form</title>
+    <title>Sign in | Safarny</title>
     <!-- font awesome icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" integrity="sha512-KfkfwYDsLkIlwQp6LFnl8zNdLGxu9YAA1QvwINks4PhcElQSvqcyVLLD9aMhXd13uQjoXtEKNosOWaZqXgel0g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <!-- css stylesheet -->
@@ -77,13 +29,27 @@ $conn->close();
             <li><i class="fa-solid fa-address-book"></i><a class="helloBtn">Contact</a></li>
         </ul>
         <a href="signin-up.php"><button class="btn01" id="sign">User</button></a>
-        <a href="admin/Admin_form_tryout.html"><button class="btn01" id="sign">Admin</button></a>
+        <a href="admin/login.php"><button class="btn01" id="sign">Admin</button></a>
     </header>
 
+<?php if ($message): ?>
+    <p class="message" role="alert"><?= e($message) ?></p>
+<?php endif ?>
+<?php if (!empty($_SESSION['user_id'])): ?>
+    <form action="logout.php" method="post" class="signed-in">
+        <?= form_token() ?>
+
+        <p>You're signed in as <?= e($_SESSION['username']) ?>.</p>
+        <button>Sign Out</button>
+    </form>
+<?php else: ?>
+
     <!-- Sign in/Sign up Form -->
-    <div class="container" id="container">
+    <div class="container<?= $signup ? ' right-panel-active' : '' ?>" id="container">
         <div class="form-container sign-up-container">
             <form action="insertuser1.php" method="POST">
+                <?= form_token() ?>
+
                 <h1>Create Account</h1>
                 <div class="social-container">
                     <a href="#" class="social"><i class="fab fa-facebook-f"></i></a>
@@ -92,41 +58,41 @@ $conn->close();
                 </div>
                 <span>or use your email for registration</span>
                 <div class="infield">
-                    <input type="text" name="name" placeholder="Name" required />
+                    <input type="text" name="name" placeholder="Name" value="<?= e($signup['name'] ?? '') ?>" required />
                     <label></label>
                 </div>
                 <div class="infield">
-                    <input type="email" name="email" placeholder="Email" required />
+                    <input type="email" name="email" placeholder="Email" value="<?= e($signup['email'] ?? '') ?>" required />
                     <label></label>
                 </div>
                 <div class="infield">
-                    <input type="date" name="dob" placeholder="Date Of Birth" required />
+                    <input type="date" name="dob" placeholder="Date Of Birth" value="<?= e($signup['dob'] ?? '') ?>" required />
                     <label></label>
                 </div>
                 <div class="infield">
                     <div class="gender-container">
-                        Male <input type="radio" name="gender" value="0" required />
-                        Female <input type="radio" name="gender" value="1" required />
+                        Male <input type="radio" name="gender" value="0"<?= ($signup['gender'] ?? '') === '0' ? ' checked' : '' ?> required />
+                        Female <input type="radio" name="gender" value="1"<?= ($signup['gender'] ?? '') === '1' ? ' checked' : '' ?> required />
                     </div>
                 </div>
                 <div class="infield">
-                    <input type="text" name="city" placeholder="Address" required />
+                    <input type="text" name="city" placeholder="Address" value="<?= e($signup['city'] ?? '') ?>" required />
                     <label></label>
                 </div>
                 <div class="infield">
-                    <input type="text" name="phone" placeholder="Phone" required />
+                    <input type="text" name="phone" placeholder="Phone" value="<?= e($signup['phone'] ?? '') ?>" required />
                     <label></label>
                 </div>
                 <div class="infield">
-                    <input type="text" name="username" placeholder="Username" required />
+                    <input type="text" name="username" placeholder="Username" value="<?= e($signup['username'] ?? '') ?>" autocomplete="username" required />
                     <label></label>
                 </div>
                 <div class="infield">
-                    <input type="password" name="password" placeholder="Password" required />
+                    <input type="password" name="password" placeholder="Password, 8 or more characters" minlength="8" autocomplete="new-password" required />
                     <label></label>
                 </div>
                 <div class="infield">
-                    <input type="password" name="conpassword" placeholder="Confirm Password" required />
+                    <input type="password" name="conpassword" placeholder="Confirm Password" autocomplete="new-password" required />
                     <label></label>
                 </div>
                 <div class="infield">
@@ -138,6 +104,8 @@ $conn->close();
         </div>
         <div class="form-container sign-in-container">
             <form action="loginuser.php" method="POST">
+                <?= form_token() ?>
+
                 <h1>Sign in</h1>
                 <div class="social-container">
                     <a href="#" class="social"><i class="fab fa-facebook-f"></i></a>
@@ -173,6 +141,7 @@ $conn->close();
             <button id="overlayBtn"></button>
         </div>
     </div>
+<?php endif ?>
     <br>
 
     <!-- Footer -->
@@ -224,7 +193,7 @@ $conn->close();
         const overlayCon = document.getElementById('overlayCon');
         const overlayBtn = document.getElementById('overlayBtn');
 
-        overlayBtn.addEventListener('click', () => {
+        overlayBtn?.addEventListener('click', () => {
             container.classList.toggle('right-panel-active');
             overlayBtn.classList.remove('btnScaled');
             window.requestAnimationFrame(() => {
