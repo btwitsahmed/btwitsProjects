@@ -8,7 +8,7 @@ The closest competitor is [Veeza AI](https://www.veeza.ai/en), an Egyptian start
 
 | | Veeza | Safarny today |
 | --- | --- | --- |
-| Does | Fills in the forms, checks documents, books the appointment | Shows official requirements for 17 countries |
+| Does | Fills in the forms, checks documents, books the appointment | Shows official requirements for 20 countries |
 | People | An expert reviews each file | None |
 | Price | About EGP 1,500 to 4,000 a person, plus visa centre and embassy fees | Free. Premium is EGP 200 and has nothing in it yet |
 | Backing | Y Combinator, Fall 2026 | None |
@@ -103,7 +103,8 @@ The payment page works through Paymob. Still to do:
 | --- | --- |
 | Thailand: run `python scraping/scrape.py thailand` from a home connection. The embassy refused the server used so far | S |
 | Run the scraper weekly and get a message when a source fails | S |
-| More countries, starting with those that publish a page for Egyptians | S each |
+| More Schengen countries. Look for the embassy's own leaflet for Egypt first, as Switzerland and Portugal have. Otherwise the EU list should apply, after checking where people in Egypt apply | S each |
+| Countries whose sites refuse the scraper (in December 2026: USA, Japan, Turkey, South Korea, Ireland, Morocco): let someone read the page and enter the list by hand, with the date, and warn when it is over 60 days old | M |
 
 ## 6. Upkeep
 

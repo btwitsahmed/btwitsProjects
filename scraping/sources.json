@@ -78,5 +78,56 @@
         "2\\. Business"
       ]
     ]
+  },
+  "switzerland": {
+    "url": "https://www.schweiz-aegypten.eda.admin.ch/en/application-schengen-visa-procedure",
+    "label": "Swiss embassy in Cairo",
+    "link": "^Tourist Visa",
+    "pdf": 200,
+    "keep": [
+      [
+        "General requirements",
+        "Cairo, "
+      ]
+    ]
+  },
+  "portugal": {
+    "url": "https://www.vfsglobal.com/one-pager/portugal/egypt/english/index.html",
+    "label": "Portuguese visa centre in Egypt",
+    "link": "Docs-Schengen-Visa-EN",
+    "pdf": "lines",
+    "keep": [
+      [
+        "General documents required",
+        "Embaixada"
+      ],
+      [
+        "For Minors travelling with one",
+        "Business and professional"
+      ],
+      [
+        "Documents originally issued",
+        "The legal deadline"
+      ]
+    ]
+  },
+  "new-zealand": {
+    "url": "https://www.immigration.govt.nz/visas/visitor-visa/",
+    "browser": "h2:has-text(\"Documents you need\")",
+    "area": ".visa-page__main",
+    "keep": [
+      [
+        "When you apply, you will need",
+        "Providing your passport"
+      ],
+      [
+        "Your passport or certificate",
+        "Alert"
+      ],
+      [
+        "If you are paying for yourself$",
+        "If you have a sponsor$"
+      ]
+    ]
   }
 }

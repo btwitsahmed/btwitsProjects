@@ -1,0 +1,130 @@
+{
+ "url": "https://www.immigration.govt.nz/visas/visitor-visa/",
+ "checked": "2026-12-27",
+ "blocks": [
+  {
+   "type": "text",
+   "text": "When you apply, you will need to provide:"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "a high-quality scan of your passport or certificate of identity"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "a high-quality scan of other pages of your passport that contain visa records, entry and exit stamps — to include as supporting information"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "1 acceptable photo"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "police certificates, if required"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "evidence of a chest X-ray, if required"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "evidence of a medical examination, if required"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "proof you have enough money to live on"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "proof of your plans in New Zealand to show you are a genuine visitor"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "proof you can leave New Zealand at the end of your stay"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "documents to show your relationship with your partner and dependent children, proof of their identity and acceptable photos, if you are including them"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "a copy of the completed Additional Dependants for a Visitor Visa form, if required"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "a copy of the completed Sponsorship Form for Temporary Entry, if you have a sponsor"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "your sponsor's sharing ID"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "translated versions of all your documents if they are not in English."
+  },
+  {
+   "type": "text",
+   "text": "Your passport or certificate of identity must be valid for at least 3 months after the date you plan to leave New Zealand."
+  },
+  {
+   "type": "heading",
+   "text": "If you are paying for yourself"
+  },
+  {
+   "type": "text",
+   "text": "You must have at least NZD $1,000 a month, or NZD $400 a month if you have already paid for your accommodation."
+  },
+  {
+   "type": "text",
+   "text": "Evidence can include:"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "proof of accommodation pre-payment, like hotel pre-paid vouchers or receipts"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "bank statements or credit card statements"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "bank drafts or traveller's cheques."
+  },
+  {
+   "type": "text",
+   "text": "Evidence must show:"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "the bank account is in the applicant's name"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "which bank the account is with, and"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "which currency the money is in."
+  }
+ ]
+}

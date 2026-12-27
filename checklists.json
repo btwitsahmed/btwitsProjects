@@ -940,6 +940,471 @@
      ]
     }
    ]
+  },
+  "switzerland": {
+   "reviewed": "0da69a4b6d47f4abc9584dd18aca37c02c23b0942f3cb63291238e5853d8b2ca",
+   "items": [
+    {
+     "id": "form",
+     "text": "Visa application form, filled in and signed",
+     "from": [
+      "Must be duly filled-in and signed"
+     ]
+    },
+    {
+     "id": "passport",
+     "text": "Passport",
+     "detail": "Issued within the last 10 years, at least 2 blank pages, and valid for at least 3 months after you return. Bring copies of every page that is not empty.",
+     "from": [
+      "copies of all non-empty pages",
+      "issued within the last 10 years",
+      "at least 2 blank pages",
+      "at least 3 months beyond the return"
+     ]
+    },
+    {
+     "id": "oldpassports",
+     "text": "Previous passports covering the last 7 years",
+     "detail": "With copies of the photo page and every page that is not empty.",
+     "from": [
+      "covering the past 7 years"
+     ]
+    },
+    {
+     "id": "photo",
+     "text": "One passport photo",
+     "detail": "White background, not older than 6 months.",
+     "from": [
+      "with white background",
+      "not older than 6 months"
+     ]
+    },
+    {
+     "id": "stay",
+     "text": "Hotel reservations for the whole trip",
+     "from": [
+      "confirmed hotel reservations covering the entire trip"
+     ]
+    },
+    {
+     "id": "ticket",
+     "text": "Round trip flight reservation",
+     "detail": "A reservation only, not a confirmed ticket.",
+     "from": [
+      "only air travel reservation (not confirmed)"
+     ]
+    },
+    {
+     "id": "family",
+     "text": "Family register extract (قيد عائلي)",
+     "detail": "Single people bring the individual register (قيد فردي).",
+     "from": [
+      "Kid Aely",
+      "kid fardi"
+     ],
+     "if": {
+      "citizen": [
+       "egypt"
+      ]
+     }
+    },
+    {
+     "id": "job",
+     "text": "Original letter from your employer",
+     "detail": "With the company’s address and contacts, who signed it, your name, position, salary, start date, approved leave and the purpose of the trip.",
+     "from": [
+      "recruitment date of the applicant",
+      "confirmation of annual leave approval"
+     ],
+     "if": {
+      "work": [
+       "employed"
+      ]
+     }
+    },
+    {
+     "id": "company",
+     "text": "Commercial registry and valid tax card",
+     "detail": "Original and copy.",
+     "from": [
+      "commercial registry and valid tax card"
+     ],
+     "if": {
+      "work": [
+       "owner"
+      ]
+     }
+    },
+    {
+     "id": "school",
+     "text": "Proof of enrolment for this school year",
+     "from": [
+      "for the current academic year"
+     ],
+     "if": {
+      "work": [
+       "student"
+      ]
+     }
+    },
+    {
+     "id": "bank",
+     "text": "Original bank statement of the last 6 months",
+     "detail": "From a current or savings account. Deposit certificates do not count.",
+     "from": [
+      "covering the past six months",
+      "only current or saving account"
+     ]
+    },
+    {
+     "id": "insurance",
+     "text": "Travel insurance for the whole stay",
+     "detail": "Valid in all Schengen countries, for at least 30,000 EUR, as a printed certificate in English.",
+     "from": [
+      "EUR 30’000.00",
+      "a printout certificate/policy in English"
+     ]
+    },
+    {
+     "id": "residence",
+     "text": "Egyptian residence permit",
+     "detail": "Valid for at least 3 months after you return.",
+     "from": [
+      "must have a residence permit in Egypt"
+     ],
+     "if": {
+      "citizen": [
+       "other"
+      ]
+     }
+    },
+    {
+     "id": "consent",
+     "text": "Consent of the parent or guardian who stays behind",
+     "detail": "Notarised, or signed at the embassy or VFS office.",
+     "from": [
+      "either through a notarized certificate"
+     ],
+     "if": {
+      "age": [
+       "alone",
+       "one"
+      ]
+     }
+    },
+    {
+     "id": "parents",
+     "text": "Passport copies of both parents or the guardian",
+     "detail": "The photo page and the page with the signature.",
+     "from": [
+      "passport copy of both parents"
+     ],
+     "if": {
+      "age": [
+       "alone",
+       "one",
+       "both"
+      ]
+     }
+    },
+    {
+     "id": "birth",
+     "text": "Translated birth certificate",
+     "from": [
+      "Translated Birth Certificate"
+     ],
+     "if": {
+      "age": [
+       "alone",
+       "one",
+       "both"
+      ]
+     }
+    },
+    {
+     "id": "fee",
+     "text": "Visa fee in Egyptian pounds",
+     "detail": "Bring the exact amount.",
+     "from": [
+      "only exact amount is accepted"
+     ]
+    }
+   ]
+  },
+  "portugal": {
+   "reviewed": "e5ffbd10f9f299248ec0f93c584b5acb52621568a92450cee8268df59b3faf2a",
+   "items": [
+    {
+     "id": "form",
+     "text": "Visa application form, filled in, signed and dated",
+     "from": [
+      "fully filled out, signed, and dated"
+     ]
+    },
+    {
+     "id": "photo",
+     "text": "2 photos",
+     "detail": "White background, not older than 6 months.",
+     "from": [
+      "2 photos with white background"
+     ]
+    },
+    {
+     "id": "passport",
+     "text": "Passports covering the last 7 years, original and copy",
+     "detail": "At least 2 blank pages, and valid for 3 months after you leave the Schengen area. Copy the photo page and every page with an earlier visa.",
+     "from": [
+      "covering the last 7 years",
+      "at least two blank pages"
+     ]
+    },
+    {
+     "id": "ticket",
+     "text": "Travel reservation and itinerary",
+     "detail": "There and back. The ticket does not have to be paid.",
+     "from": [
+      "depart and return non-paid ticket"
+     ]
+    },
+    {
+     "id": "stay",
+     "text": "Proof of where you will stay",
+     "detail": "For example a hotel reservation.",
+     "from": [
+      "Proof of accommodation in Portugal"
+     ]
+    },
+    {
+     "id": "host",
+     "text": "Statement of responsibility from your host",
+     "detail": "They can also ask for proof of the family relationship, the home and the host’s income.",
+     "from": [
+      "a statement of responsibility must be provided"
+     ],
+     "only": "you stay with friends or family"
+    },
+    {
+     "id": "insurance",
+     "text": "Travel medical insurance",
+     "detail": "For at least 30,000 EUR.",
+     "from": [
+      "minimum of 30,000 Euros"
+     ]
+    },
+    {
+     "id": "bank",
+     "text": "Original bank statements of the last 6 months",
+     "detail": "Or proof of other assets. A credit card needs a bank letter that it is yours, works abroad and has money on it.",
+     "from": [
+      "activity during the last 6 months"
+     ]
+    },
+    {
+     "id": "residence",
+     "text": "Proof of legal residence in Egypt",
+     "detail": "Valid for 3 months after you leave the Schengen area.",
+     "from": [
+      "proof of legal residence in Egypt"
+     ],
+     "if": {
+      "citizen": [
+       "other"
+      ]
+     }
+    },
+    {
+     "id": "movement",
+     "text": "Movement certificate (شهادة تحركات)",
+     "detail": "Shows your earlier passports and trips.",
+     "from": [
+      "the Mogamma Certificate must be provided"
+     ],
+     "only": "this is your first application, or you lost your passport"
+    },
+    {
+     "id": "family",
+     "text": "Family register extract (قيد عائلي)",
+     "from": [
+      "Kid Aely family register"
+     ],
+     "if": {
+      "citizen": [
+       "egypt"
+      ]
+     }
+    },
+    {
+     "id": "job",
+     "text": "Letter from your employer",
+     "detail": "With your start date, position, salary and approved leave.",
+     "from": [
+      "specifying the date of recruitment",
+      "confirmation of leave approval"
+     ],
+     "if": {
+      "work": [
+       "employed"
+      ]
+     }
+    },
+    {
+     "id": "company",
+     "text": "Commercial registry and tax card",
+     "from": [
+      "commercial registry and tax card"
+     ],
+     "if": {
+      "work": [
+       "owner"
+      ]
+     }
+    },
+    {
+     "id": "consent",
+     "text": "Notarised consent of the parent or guardian who stays behind",
+     "detail": "If the child travels alone, both parents have to agree.",
+     "from": [
+      "For Minors travelling alone",
+      "For Minors travelling with one parent"
+     ],
+     "if": {
+      "age": [
+       "alone",
+       "one"
+      ]
+     }
+    },
+    {
+     "id": "birth",
+     "text": "Birth certificate, and passport copies of the parents who give consent",
+     "from": [
+      "the minor’s birth certificate must also be"
+     ],
+     "if": {
+      "age": [
+       "alone",
+       "one"
+      ]
+     }
+    },
+    {
+     "id": "countries",
+     "text": "Itinerary for all countries",
+     "from": [
+      "more than one Member-State"
+     ],
+     "only": "you visit more than one Schengen country"
+    },
+    {
+     "id": "translate",
+     "text": "English translations of everything in Arabic",
+     "from": [
+      "properly translated into English"
+     ]
+    }
+   ]
+  },
+  "new-zealand": {
+   "reviewed": "a8fcdec043b3c46550e12aa64c41a5ac2f99f689c45cfbd0fd7681d83861d080",
+   "items": [
+    {
+     "id": "passport",
+     "text": "Clear scan of your passport",
+     "detail": "Valid for at least 3 months after the day you plan to leave New Zealand.",
+     "from": [
+      "a high-quality scan of your passport",
+      "valid for at least 3 months after"
+     ]
+    },
+    {
+     "id": "stamps",
+     "text": "Clear scan of every page with a visa or stamp",
+     "from": [
+      "visa records, entry and exit stamps"
+     ]
+    },
+    {
+     "id": "photo",
+     "text": "One photo that follows New Zealand’s rules",
+     "from": [
+      "1 acceptable photo"
+     ]
+    },
+    {
+     "id": "money",
+     "text": "Proof that you have enough to live on",
+     "detail": "At least NZD 1,000 a month, or NZD 400 if your accommodation is already paid. For example bank statements in your name.",
+     "from": [
+      "You must have at least NZD"
+     ]
+    },
+    {
+     "id": "plans",
+     "text": "Proof of your plans",
+     "from": [
+      "proof of your plans in New Zealand"
+     ]
+    },
+    {
+     "id": "leaving",
+     "text": "Proof that you can leave again",
+     "from": [
+      "proof you can leave New Zealand"
+     ]
+    },
+    {
+     "id": "sponsor",
+     "text": "Sponsorship form and your sponsor’s sharing ID",
+     "from": [
+      "Sponsorship Form for Temporary Entry"
+     ],
+     "only": "the person who pays becomes your official sponsor",
+     "if": {
+      "payer": [
+       "other"
+      ]
+     }
+    },
+    {
+     "id": "relatives",
+     "text": "Proof of your relationship, identity and photos of your family",
+     "from": [
+      "your relationship with your partner and dependent children"
+     ],
+     "only": "your partner or children are part of your application"
+    },
+    {
+     "id": "dependants",
+     "text": "Additional Dependants form",
+     "from": [
+      "Additional Dependants for a Visitor Visa"
+     ],
+     "only": "they ask you for it"
+    },
+    {
+     "id": "health",
+     "text": "Chest X-ray or medical examination",
+     "from": [
+      "evidence of a chest X-ray"
+     ],
+     "only": "the official page or the immigration office says you need it"
+    },
+    {
+     "id": "police",
+     "text": "Police certificates",
+     "from": [
+      "police certificates, if required"
+     ],
+     "only": "the official page or the immigration office says you need it"
+    },
+    {
+     "id": "translate",
+     "text": "English translations of everything else",
+     "from": [
+      "translated versions of all your documents"
+     ]
+    }
+   ]
   }
  }
 }

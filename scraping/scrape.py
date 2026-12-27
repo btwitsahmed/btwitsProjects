@@ -1,6 +1,7 @@
 """Collect tourist visa requirements from official pages into scraping/data/<country>.json.
 
     pip install -r scraping/requirements.txt
+    python -m playwright install chromium     once, for the sites that need a browser
     python scraping/scrape.py            all sites
     python scraping/scrape.py sweden     only one
 
@@ -12,15 +13,20 @@ compare them, correct them, and then copy the printed number into "reviewed". Un
 """
 import difflib
 import hashlib
+import io
 import json
 import re
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
+from urllib.parse import urljoin
 
+import pdfplumber
 import requests
 from bs4 import BeautifulSoup, NavigableString
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
@@ -31,6 +37,9 @@ DATA = HERE / "data"
 #   purpose  canada.ca only, see drop_other_purposes()
 #   lines    the page breaks its lines by hand, see join_lines()
 #   step     Australia only, see read_embedded_step()
+#   browser  a CSS selector. The page is empty without JavaScript, so open it in a real browser and wait for this
+#   link     the list is behind a link on the page. A pattern for the link's text and address
+#   pdf      the list is a PDF: "lines" for normal text, or the left edge of the second column, see read_pdf()
 SOURCES = json.loads((HERE / "sources.json").read_text(encoding="utf-8"))
 HEADINGS = ["h1", "h2", "h3", "h4", "h5", "h6"]
 BLOCKS = HEADINGS + ["p", "li", "td", "th", "dt", "summary"]
@@ -125,6 +134,69 @@ def read_embedded_step(area, title):
     return BeautifulSoup("".join(map(to_html, step["steps"])), "html.parser")
 
 
+def read_pdf(content, layout):
+    """A PDF has no paragraphs or lists, only words at a position. Rebuild them from the bullets and the gaps."""
+    with pdfplumber.open(io.BytesIO(content)) as pdf:
+        pages = [page.extract_words(y_tolerance=2, extra_attrs=["fontname"]) for page in pdf.pages]
+    blocks = []
+
+    def add(line, bullets, always_join=False):
+        # Arabic is stored in the order it is drawn, so it comes out backwards.
+        text = re.sub(r"[\u0600-\u06ff]+(?: +[\u0600-\u06ff]+)*", lambda m: m[0][::-1], tidy(line))
+        text = re.sub(r" +([,;:.])", r"\1", text)
+        depth = next((i + 1 for i, marks in enumerate(bullets) if text[:1] and text[0] in marks), 0)
+        if depth:
+            blocks.append({"type": "item", "depth": depth, "text": tidy(text[1:])})
+        elif blocks and blocks[-1]["type"] != "heading" and (always_join or not re.search(r"[.:]$", blocks[-1]["text"])):
+            blocks[-1]["text"] += " " + text  # the sentence goes on
+        else:
+            blocks.append({"type": "text", "text": text})
+
+    for words in pages:
+        rows = []
+        for word in sorted(words, key=lambda w: w["bottom"]):
+            if rows and word["bottom"] - rows[-1][0]["bottom"] < 4:
+                rows[-1].append(word)
+            else:
+                rows.append([word])
+        rows = [sorted(row, key=lambda w: w["x0"]) for row in rows]
+
+        if layout == "lines":
+            for row in rows:
+                text = " ".join(w["text"] for w in row)
+                numbered = re.match(r"\d+ +(.*)", text)
+                if all("Bold" in w["fontname"] for w in row if not w["text"].isdigit()):
+                    blocks.append({"type": "heading", "text": numbered[1] if numbered else text})
+                elif numbered or (blocks and re.match(r"For [A-Z]", text)):
+                    blocks.append({"type": "item", "depth": 1, "text": numbered[1] if numbered else text})
+                else:
+                    add(text, ["✓", "-"])
+            continue
+
+        # Two columns: labels on the left, their items on the right. Labels are separated by a gap.
+        labels, right = [], []
+        for row in rows:
+            top = row[0]["bottom"]
+            left = " ".join(w["text"] for w in row if w["x0"] < layout)
+            rest = " ".join(w["text"] for w in row if w["x0"] >= layout)
+            if left and labels and top - labels[-1]["last"] < 14:
+                labels[-1]["text"] += " " + left
+                labels[-1]["last"] = top
+            elif left:
+                labels.append({"text": left, "first": top, "last": top})
+            if rest:
+                right.append((top, rest))
+        for i, label in enumerate(labels):
+            # Some labels sit one line lower than the text they belong to, never higher.
+            start = label["first"] - 14
+            end = labels[i + 1]["first"] - 14 if i + 1 < len(labels) else float("inf")
+            blocks.append({"type": "heading", "text": tidy(label["text"])})
+            for top, rest in right:
+                if start < top <= end:
+                    add(rest, ["➢", "•"], always_join=True)
+    return blocks
+
+
 def keep_parts(blocks, parts):
     kept = []
     for start, end in parts:
@@ -140,18 +212,11 @@ def keep_parts(blocks, parts):
     return kept
 
 
-def parse(html, source):
-    page = BeautifulSoup(html, "html.parser")
-    if "purpose" in source:
-        drop_other_purposes(page, source["purpose"])
-    for hidden in page.select(".wb-inv"):  # words for screen readers only, such as "(opens in a new tab)"
-        hidden.decompose()
-    area = page.select_one(source["area"])
-    if area is None:
-        raise ScrapeError(f"nothing matches {source['area']!r}, so the page has probably changed")
-    if "step" in source:
-        area = read_embedded_step(area, source["step"])
-    blocks = join_lines(area) if source.get("lines") else read_blocks(area)
+def parse(content, source):
+    if "pdf" in source:
+        blocks = read_pdf(content, source["pdf"])
+    else:
+        blocks = read_page(content, source)
     if "keep" in source:
         blocks = keep_parts(blocks, source["keep"])
     # A list inside a layout list starts deeper than 1. Move everything up so each list starts at 1.
@@ -166,16 +231,79 @@ def parse(html, source):
         raise ScrapeError("the text found does not look like visa requirements")
     return blocks
 
+def read_page(html, source):
+    page = BeautifulSoup(html, "html.parser")
+    if "purpose" in source:
+        drop_other_purposes(page, source["purpose"])
+    for hidden in page.select(".wb-inv"):  # words for screen readers only, such as "(opens in a new tab)"
+        hidden.decompose()
+    area = page.select_one(source["area"])
+    if area is None:
+        raise ScrapeError(f"nothing matches {source['area']!r}, so the page has probably changed")
+    if "step" in source:
+        area = read_embedded_step(area, source["step"])
+    return join_lines(area) if source.get("lines") else read_blocks(area)
 
-def scrape(country):
-    source = SOURCES[country]
+
+def download(url):
+    """Try again after a hiccup, but not after a refusal: then the site does not want automatic visits."""
+    session = requests.Session()
+    session.mount("https://", HTTPAdapter(max_retries=Retry(2, backoff_factor=2, status_forcelist=[500, 502, 503, 504], raise_on_status=False)))
     try:
-        response = requests.get(source["url"], timeout=30)
-        response.raise_for_status()
+        response = session.get(url, timeout=30)
+        check_status(response.status_code)
     except requests.RequestException as error:
         raise ScrapeError(f"could not open the page: {error}") from error
     # Bytes, not response.text: requests guesses the wrong encoding when a site does not state one.
-    blocks = parse(response.content, source)
+    return response.content
+
+
+def check_status(status):
+    if status in (401, 403, 429):
+        raise ScrapeError(f"the site refuses automatic visits (status {status}). Try it from a home connection, or check this country by hand")
+    if status == 404:
+        raise ScrapeError("the page is gone (status 404), so look for its new address")
+    if status >= 400:
+        raise ScrapeError(f"the site has a problem (status {status}), so try again later")
+
+
+def open_in_browser(url, selector):
+    try:
+        from playwright.sync_api import Error, sync_playwright
+    except ImportError as error:
+        raise ScrapeError("this site needs a browser. Run: pip install playwright") from error
+    try:
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch()
+            try:
+                page = browser.new_page()
+                response = page.goto(url, wait_until="domcontentloaded", timeout=30000)
+                check_status(response.status)
+                page.wait_for_selector(selector, state="attached", timeout=20000)
+                return page.content()
+            finally:
+                browser.close()
+    except Error as error:
+        first = str(error).splitlines()[0]
+        if "Executable doesn't exist" in first:
+            first = "the browser is not installed. Run: python -m playwright install chromium"
+        raise ScrapeError(f"the browser could not read the page: {first}") from error
+
+
+def find_link(html, url, pattern):
+    for link in BeautifulSoup(html, "html.parser").select("a[href]"):
+        if re.search(pattern, f"{tidy(link.get_text())} {link['href']}"):
+            return urljoin(url, link["href"])
+    raise ScrapeError(f"the link {pattern!r} is gone, so the page has probably changed")
+
+
+def scrape(country):
+    source = SOURCES[country]
+    url = source["url"]
+    content = open_in_browser(url, source["browser"]) if "browser" in source else download(url)
+    if "link" in source:
+        content = download(find_link(content, url, source["link"]))
+    blocks = parse(content, source)
     file = DATA / f"{country}.json"
     lines = [b["text"] for b in blocks]
     before = [b["text"] for b in json.loads(file.read_text(encoding="utf-8"))["blocks"]] if file.exists() else lines

@@ -138,5 +138,20 @@
     "flag": "es",
     "source": "schengen",
     "note": "This is the EU's list for people applying in Egypt, and Spain uses it. Every Schengen application also needs the application form, your passport, a photo and travel medical insurance. The embassy can ask for more."
+  },
+  "portugal": {
+    "name": "Portugal",
+    "flag": "pt",
+    "source": "portugal"
+  },
+  "switzerland": {
+    "name": "Switzerland",
+    "flag": "ch",
+    "source": "switzerland"
+  },
+  "new-zealand": {
+    "name": "New Zealand",
+    "flag": "nz",
+    "source": "new-zealand"
   }
 }

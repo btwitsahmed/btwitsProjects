@@ -1,0 +1,248 @@
+{
+ "url": "https://www.schweiz-aegypten.eda.admin.ch/en/application-schengen-visa-procedure",
+ "checked": "2026-12-27",
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "General requirements"
+  },
+  {
+   "type": "heading",
+   "text": "Visa Application Form"
+  },
+  {
+   "type": "text",
+   "text": "https://www.eda.admin.ch/countries/egypt/en/home/visa/entry-ch/up-90- days/documents-schengen.html# Must be duly filled-in and signed by the applicant!"
+  },
+  {
+   "type": "heading",
+   "text": "Passport"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "Original + copies of all non-empty pages"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "issued within the last 10 years"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "contains at least 2 blank pages"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "must be valid for at least 3 months beyond the return from the planned trip"
+  },
+  {
+   "type": "heading",
+   "text": "Previous passport"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "covering the past 7 years"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "copies of biometric data page plus all non-empty pages"
+  },
+  {
+   "type": "heading",
+   "text": "1 passport-size personal photo"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "with white background"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "not older than 6 months"
+  },
+  {
+   "type": "heading",
+   "text": "Proof of accommodation"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "confirmed hotel reservations covering the entire trip in the Schengen countries"
+  },
+  {
+   "type": "heading",
+   "text": "Proof of applicant’s marital status in Egypt"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "through an extract of the “Kid Aely” ( قيد عائلي ) family register"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "For singles -- > ‘’kid fardi’’ ( قيد فردي ) Individual register"
+  },
+  {
+   "type": "heading",
+   "text": "Round-trip Ticket"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "only air travel reservation (not confirmed)"
+  },
+  {
+   "type": "heading",
+   "text": "Original Certificate of employment (HR-letter)"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "containing the following information:"
+  },
+  {
+   "type": "item",
+   "depth": 2,
+   "text": "full address and contact persons of the company"
+  },
+  {
+   "type": "item",
+   "depth": 2,
+   "text": "Name and position of the countersigning officer"
+  },
+  {
+   "type": "item",
+   "depth": 2,
+   "text": "Name, position, salary and recruitment date of the applicant"
+  },
+  {
+   "type": "item",
+   "depth": 2,
+   "text": "confirmation of annual leave approval"
+  },
+  {
+   "type": "item",
+   "depth": 2,
+   "text": "purpose of the trip"
+  },
+  {
+   "type": "heading",
+   "text": "For company owners"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "original and copy of the commercial registry and valid tax card"
+  },
+  {
+   "type": "heading",
+   "text": "For students"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "Proof of enrolment in school / university for the current academic year"
+  },
+  {
+   "type": "heading",
+   "text": "Bank statement"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "Original"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "covering the past six months"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "only current or saving account are considered (Deposit Certificates will not be considered!)"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "closing balance must show sufficient means to cover the expenses of the planned trip"
+  },
+  {
+   "type": "heading",
+   "text": "International Travel Insurance"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "covering the entire period of intended stay"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "valid for all Schengen countries"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "minimum coverage must be EUR 30’000.00 (this includes expenses of repatriation for medical reasons, urgency medical attention, emergency hospital treatment or death during the stay)"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "a printout certificate/policy in English of *AMAN sticker* on the passport."
+  },
+  {
+   "type": "heading",
+   "text": "Visa Fees"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "payable in EGP (only exact amount is accepted!)"
+  },
+  {
+   "type": "heading",
+   "text": "Additional special requirements"
+  },
+  {
+   "type": "heading",
+   "text": "For foreigners living in Egypt"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "must have a residence permit in Egypt valid for at least 3 months beyond the return from the planned trip"
+  },
+  {
+   "type": "heading",
+   "text": "For minors"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "if the minor travels without parents or legal guardian: consent of parental authority or legal guardian provided either through a notarized certificate or by a letter signed at the Embassy or VFS office"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "if the minor travels with one parent or legal guardian: consent of parental authority or legal guardian, who is not travelling with the child, provided either through a notarized certificate or by a letter signed at the Embassy or VFS office"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "passport copy of both parents or legal guardian (only biometric data page + page with the signature)"
+  },
+  {
+   "type": "item",
+   "depth": 1,
+   "text": "Translated Birth Certificate of the minor."
+  }
+ ]
+}

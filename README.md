@@ -72,6 +72,7 @@ Refund in Paymob's dashboard. Any refund, even a partial one, ends Premium here.
 
 ```
 pip install -r scraping/requirements.txt
+python -m playwright install chromium   # once, a browser for the sites that need one
 python scraping/scrape.py            # all sites
 python scraping/scrape.py canada     # only one
 ```
@@ -80,4 +81,6 @@ python scraping/scrape.py canada     # only one
 - Pages say when their copy was made, and warn when it is more than 30 days old. To refresh weekly on Windows, add the second command to Task Scheduler.
 - Schengen countries share one source, `schengen`: the EU's list for people applying in Egypt.
 
-To add a country, add it to `countries.json`. If it is a Schengen country, use `"source": "schengen"`. Otherwise add its official page to `scraping/sources.json` and run the script.
+To add a country, add it to `countries.json`. If it is a Schengen country, use `"source": "schengen"`. Otherwise add its official page to `scraping/sources.json` and run the script. The top of `scrape.py` explains each setting: it can read normal pages, pages that need a browser, and PDFs behind a link. Then write its tick list in `checklists.json`.
+
+If a site refuses automatic visits, the script says so and does not try to get around it.
