@@ -28,7 +28,7 @@ Its founder also complains about checklists that change without notice. Safarny 
 | 1 | Ask 10 people who applied from Egypt what went wrong and what they paid for | Everything below is a guess until then | S |
 | 2 | Done: a checklist you can tick, that remembers where you were | See `checklist.php` | |
 | 3 | Done: questions that hide what does not apply | Part of the checklist | |
-| 4 | "This list changed on 3 March: bank statement now 6 months" and an email about it | Nobody has to trust us, the official source is linked. The scraper already prints what changed, and the checklist warns. Still needed: the weekly scrape, a page with the changes, and an email service | M |
+| 4 | "This list changed on 3 March: bank statement now 6 months" and an email about it | Nobody has to trust us, the official source is linked. The scraper already prints what changed, and the checklist warns. GitHub runs it weekly. Still needed: a page with the changes, and an email service | M |
 | 5 | Arabic, written by a person, starting with the checklists | Veeza has it. Without it we lose most of Egypt | L |
 | 6 | For each document: what it is, where in Egypt to get it, how long it takes, what it costs, a sample | The "exact format" problem. Has to be researched by hand, which is why it is hard to copy | L |
 | 7 | Timeline: enter the travel date, get the dates to start each document and book | Simple dates, very useful | S |
@@ -102,7 +102,6 @@ The payment page works through Paymob. Still to do:
 | What | Size |
 | --- | --- |
 | Thailand: run `python scraping/scrape.py thailand` from a home connection. The embassy refused the server used so far | S |
-| Run the scraper weekly and get a message when a source fails | S |
 | More Schengen countries. Look for the embassy's own leaflet for Egypt first, as Switzerland and Portugal have. Otherwise the EU list should apply, after checking where people in Egypt apply | S each |
 | Countries whose sites refuse the scraper (in December 2026: USA, Japan, Turkey, South Korea, Ireland, Morocco): let someone read the page and enter the list by hand, with the date, and warn when it is over 60 days old | M |
 

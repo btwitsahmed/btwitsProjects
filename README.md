@@ -81,6 +81,8 @@ python scraping/scrape.py canada     # only one
 - Pages say when their copy was made, and warn when it is more than 30 days old. To refresh weekly on Windows, add the second command to Task Scheduler.
 - Schengen countries share one source, `schengen`: the EU's list for people applying in Egypt.
 
+GitHub runs it every Sunday (`.github/workflows/visa-requirements.yml`), saves the result in `main`, and opens an issue when a list changed or a site stopped working. Pull before you work, and upload `scraping/data/` to your web host, because a live site does not get the update by itself. In a public repository, GitHub stops the weekly run after 60 days without activity. Turn it on again in the Actions tab.
+
 To add a country, add it to `countries.json`. If it is a Schengen country, use `"source": "schengen"`. Otherwise add its official page to `scraping/sources.json` and run the script. The top of `scrape.py` explains each setting: it can read normal pages, pages that need a browser, and PDFs behind a link. Then write its tick list in `checklists.json`.
 
 If a site refuses automatic visits, the script says so and does not try to get around it.
