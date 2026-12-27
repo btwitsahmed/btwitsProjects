@@ -1,0 +1,945 @@
+{
+ "questions": {
+  "work": {
+   "text": "What do you do?",
+   "options": {
+    "employed": "I have a job",
+    "owner": "I own a company",
+    "student": "I study",
+    "other": "Something else"
+   },
+   "tags": {
+    "employed": "If you have a job",
+    "owner": "If you own a company",
+    "student": "If you study"
+   }
+  },
+  "payer": {
+   "text": "Who pays for the trip?",
+   "options": {
+    "self": "I do",
+    "other": "Someone else"
+   },
+   "tags": {
+    "other": "If someone else pays"
+   }
+  },
+  "age": {
+   "text": "Who is applying?",
+   "options": {
+    "adult": "An adult",
+    "both": "A child, travelling with both parents",
+    "one": "A child, with one parent",
+    "alone": "A child, without parents"
+   },
+   "tags": {
+    "alone": "If a child travels without parents",
+    "alone,one": "If a child travels without one or both parents",
+    "alone,one,both": "If a child applies"
+   }
+  },
+  "citizen": {
+   "text": "Which passport?",
+   "options": {
+    "egypt": "Egyptian",
+    "other": "Another country’s"
+   },
+   "tags": {
+    "egypt": "If you are Egyptian",
+    "other": "If you are not Egyptian"
+   }
+  }
+ },
+ "lists": {
+  "schengen": {
+   "reviewed": "3f02d02dfe4cae31da6623278d55cbabb882cae5eca138a6d17a8a629552d957",
+   "items": [
+    {
+     "id": "passport",
+     "text": "Passport",
+     "detail": "Valid for at least 3 months after you leave the Schengen area.",
+     "link": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en"
+    },
+    {
+     "id": "form",
+     "text": "Visa application form, filled in and signed",
+     "link": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en"
+    },
+    {
+     "id": "photo",
+     "text": "Passport photo",
+     "detail": "It has to follow the ICAO photo standard.",
+     "link": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en"
+    },
+    {
+     "id": "insurance",
+     "text": "Travel medical insurance",
+     "detail": "It has to cover emergency care, hospital and being brought home, including in case of death.",
+     "link": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en"
+    },
+    {
+     "id": "transport",
+     "text": "Travel booking and itinerary",
+     "detail": "Shows how you travel there and back.",
+     "from": [
+      "intended means of transport and itinerary"
+     ]
+    },
+    {
+     "id": "stay",
+     "text": "Proof of where you will stay",
+     "detail": "For example a hotel reservation. If you stay with someone, the country may want its own form, so ask the embassy.",
+     "from": [
+      "confirmation of a hotel reservation",
+      "some Member States require a specific national form"
+     ]
+    },
+    {
+     "id": "bank",
+     "text": "Bank statements of the last 6 months",
+     "detail": "Originals with the bank’s stamp and signature, and a translation. Without a bank account: proof of other assets.",
+     "from": [
+      "over the last 6 months"
+     ]
+    },
+    {
+     "id": "job",
+     "text": "Certificate of employment",
+     "detail": "With your start date, position and salary.",
+     "from": [
+      "specifying the recruitment date, position in the company and salary level"
+     ],
+     "if": {
+      "work": [
+       "employed"
+      ]
+     }
+    },
+    {
+     "id": "leave",
+     "text": "Confirmation that your leave is approved",
+     "from": [
+      "Confirmation of leave approval"
+     ],
+     "if": {
+      "work": [
+       "employed"
+      ]
+     }
+    },
+    {
+     "id": "company",
+     "text": "Commercial registry and tax card",
+     "detail": "The registry has to be an original.",
+     "from": [
+      "commercial registry and tax card"
+     ],
+     "if": {
+      "work": [
+       "owner"
+      ]
+     }
+    },
+    {
+     "id": "school",
+     "text": "Proof of enrolment from your school or university",
+     "from": [
+      "proof of enrolment in school/university"
+     ],
+     "if": {
+      "work": [
+       "student"
+      ]
+     }
+    },
+    {
+     "id": "sponsor",
+     "text": "Sponsorship form of the country you visit",
+     "detail": "Only some countries use one. Ask the embassy.",
+     "from": [
+      "official national form of sponsorship"
+     ],
+     "if": {
+      "payer": [
+       "other"
+      ]
+     }
+    },
+    {
+     "id": "family",
+     "text": "Family register extract (قيد عائلي)",
+     "detail": "Shows your family ties and marital status.",
+     "from": [
+      "Kid Aely family register"
+     ],
+     "if": {
+      "citizen": [
+       "egypt"
+      ]
+     }
+    },
+    {
+     "id": "movement",
+     "text": "Movement certificate (شهادة تحركات)",
+     "detail": "Shows your earlier passports and trips.",
+     "from": [
+      "Mogamma (movement) certificate"
+     ],
+     "only": "this is your first application, or you lost your passport"
+    },
+    {
+     "id": "residence",
+     "text": "Proof of legal residence in Egypt",
+     "detail": "Valid for 3 months beyond the day you leave the Schengen area.",
+     "from": [
+      "Proof of legal residence in Egypt"
+     ],
+     "if": {
+      "citizen": [
+       "other"
+      ]
+     }
+    },
+    {
+     "id": "consent",
+     "text": "Consent of the parent or guardian who stays behind",
+     "detail": "Notarised, or signed at the consulate or visa centre. If the child travels alone, both parents have to agree.",
+     "from": [
+      "consent of the parental authority"
+     ],
+     "if": {
+      "age": [
+       "alone",
+       "one"
+      ]
+     }
+    },
+    {
+     "id": "birth",
+     "text": "Copy of the birth certificate",
+     "from": [
+      "a copy of the minor’s birth certificate"
+     ],
+     "if": {
+      "age": [
+       "alone",
+       "one"
+      ]
+     }
+    },
+    {
+     "id": "parents",
+     "text": "Passport copy of each parent or guardian who gives consent",
+     "from": [
+      "passport of the authorising adult"
+     ],
+     "if": {
+      "age": [
+       "alone",
+       "one"
+      ]
+     }
+    },
+    {
+     "id": "countries",
+     "text": "Itinerary for all countries",
+     "from": [
+      "If visiting more than one Member State"
+     ],
+     "only": "you visit more than one Schengen country"
+    }
+   ]
+  },
+  "sweden": {
+   "reviewed": "4b56c147b30b94036dfef57b534ccdf45ac8b04341ff5e72123b8709e70ac9ad",
+   "items": [
+    {
+     "id": "form",
+     "text": "Application form, filled in and signed",
+     "from": [
+      "Application form filled out and signed"
+     ]
+    },
+    {
+     "id": "photo",
+     "text": "One recent colour photo",
+     "detail": "From the front, on a white background.",
+     "from": [
+      "One recent photograph in color"
+     ]
+    },
+    {
+     "id": "passport",
+     "text": "Passport",
+     "detail": "At least 2 blank pages, and valid for at least 3 months after you return.",
+     "from": [
+      "at least two blank pages",
+      "at least 3 months after return"
+     ]
+    },
+    {
+     "id": "passportcopy",
+     "text": "Copy of the passport’s photo page and your last Schengen visas",
+     "from": [
+      "photo copy of the biometric page and last Schengen visas"
+     ]
+    },
+    {
+     "id": "oldpassports",
+     "text": "Previous passports covering the last 7 years",
+     "from": [
+      "covering the last 7 years is mandatory"
+     ]
+    },
+    {
+     "id": "movement",
+     "text": "Movement certificate (شهادة تحركات)",
+     "from": [
+      "Movement certificate is required"
+     ],
+     "only": "this is your first trip, your passports do not cover the last 7 years, or there are more than 3 months between two of them"
+    },
+    {
+     "id": "job",
+     "text": "Certificate of employment",
+     "detail": "With your start date, position, salary, the purpose of the trip and confirmation of your leave.",
+     "from": [
+      "Certificate of the employment"
+     ],
+     "if": {
+      "work": [
+       "employed"
+      ]
+     }
+    },
+    {
+     "id": "company",
+     "text": "Commercial registry and tax card",
+     "detail": "Original and copy, translated.",
+     "from": [
+      "commercial registry and tax card translated"
+     ],
+     "if": {
+      "work": [
+       "owner"
+      ]
+     }
+    },
+    {
+     "id": "school",
+     "text": "Proof of enrolment from your school or university",
+     "from": [
+      "proof of enrollment in school/university"
+     ],
+     "if": {
+      "work": [
+       "student"
+      ]
+     }
+    },
+    {
+     "id": "bank",
+     "text": "Original bank statements of the last 6 months",
+     "detail": "Without a bank account: proof of other assets.",
+     "from": [
+      "for the past 6 months"
+     ]
+    },
+    {
+     "id": "ticket",
+     "text": "Round trip reservation",
+     "from": [
+      "A round trip ticket reservation"
+     ]
+    },
+    {
+     "id": "stay",
+     "text": "Hotel booking or other proof of where you will stay",
+     "from": [
+      "Hotel booking confirmation or proof of accommodation"
+     ]
+    },
+    {
+     "id": "insurance",
+     "text": "Travel medical insurance for the whole stay",
+     "detail": "Valid in all Schengen countries, for at least 30,000 EUR.",
+     "from": [
+      "minimum coverage must be 30.000 EUR"
+     ]
+    },
+    {
+     "id": "birth",
+     "text": "Birth certificate, translated",
+     "detail": "Original and copy.",
+     "from": [
+      "Birth certificate translated"
+     ],
+     "if": {
+      "age": [
+       "alone",
+       "one",
+       "both"
+      ]
+     }
+    },
+    {
+     "id": "consent",
+     "text": "Consent of the parent or guardian who stays behind",
+     "detail": "Signed in front of a VFS agent, or at a Swedish embassy for a parent who lives in another country. If the child travels alone, both parents have to sign.",
+     "from": [
+      "consent of the parental authority"
+     ],
+     "if": {
+      "age": [
+       "alone",
+       "one"
+      ]
+     }
+    },
+    {
+     "id": "countries",
+     "text": "Itinerary for all countries",
+     "from": [
+      "if visiting more than one member state"
+     ],
+     "only": "you visit more than one Schengen country"
+    },
+    {
+     "id": "translate",
+     "text": "Translations of everything in Arabic",
+     "detail": "Into English or Swedish.",
+     "from": [
+      "translated into English or Swedish"
+     ]
+    }
+   ]
+  },
+  "china": {
+   "reviewed": "3b2477f3fc9e0377e7bafc6fa39458a20b1fe118fb1eb3442a853adc3cf3fed4",
+   "items": [
+    {
+     "id": "passport",
+     "text": "Original passport",
+     "detail": "Valid for at least 6 months, with blank visa pages.",
+     "from": [
+      "at least six months of remaining validity and blank visa pages"
+     ]
+    },
+    {
+     "id": "passportcopy",
+     "text": "Copy of the passport’s data page",
+     "detail": "And of the photo page, if that is a separate page.",
+     "from": [
+      "photocopy of the passport's data page"
+     ]
+    },
+    {
+     "id": "form",
+     "text": "Visa application form with a photo attached",
+     "detail": "A recent colour photo, full face without a hat, on a light background.",
+     "from": [
+      "One completed Visa Application Form"
+     ]
+    },
+    {
+     "id": "trip",
+     "text": "Itinerary, round trip booking and hotel reservation",
+     "detail": "Or an invitation letter from someone in China with your details, the plan of the visit and their details.",
+     "from": [
+      "air ticket booking record (round trip)",
+      "an invitation letter issued by"
+     ]
+    },
+    {
+     "id": "residence",
+     "text": "Proof that you live legally in Egypt",
+     "detail": "Original and copy of your residence, work or study permit.",
+     "from": [
+      "not applying for the visa in the country of your citizenship"
+     ],
+     "if": {
+      "citizen": [
+       "other"
+      ]
+     }
+    },
+    {
+     "id": "oldvisa",
+     "text": "Copy of your old passport’s data page and Chinese visa",
+     "from": [
+      "with a renewed foreign passport that does not contain any Chinese visa"
+     ],
+     "only": "you had a Chinese visa in an earlier passport"
+    },
+    {
+     "id": "oldcitizen",
+     "text": "Your previous Chinese passport and a copy of its data page",
+     "from": [
+      "provide your previous Chinese passport"
+     ],
+     "only": "you used to be a Chinese citizen"
+    }
+   ]
+  },
+  "singapore": {
+   "reviewed": "9013e759ca7bb4eb6af7b3dcdd4c07278df44af78daa3fa75add33d307f37a6b",
+   "items": [
+    {
+     "id": "form",
+     "text": "Form 14A, filled in and signed",
+     "from": [
+      "Duly completed Form 14A"
+     ]
+    },
+    {
+     "id": "photo",
+     "text": "Passport-sized colour photo",
+     "detail": "Taken within the last 3 months.",
+     "from": [
+      "taken within the last three months"
+     ]
+    },
+    {
+     "id": "passportcopy",
+     "text": "Copy of the passport’s photo page",
+     "detail": "Valid for at least 6 months from the day you enter Singapore.",
+     "from": [
+      "valid for at least six months from the date of your entry"
+     ]
+    },
+    {
+     "id": "letter",
+     "text": "Letter of introduction (Form V39A)",
+     "detail": "From a contact in Singapore who is a citizen or permanent resident, at least 21, with a Singpass account. If you know nobody there, a letter from your embassy can be accepted.",
+     "from": [
+      "A completed Form V39A",
+      "LOIs issued by your Embassy can also be accepted"
+     ]
+    },
+    {
+     "id": "translate",
+     "text": "Official translations of everything not in English",
+     "detail": "The official page says who may translate. Bring the originals and copies too.",
+     "from": [
+      "official translations (for documents in languages other than English)"
+     ]
+    }
+   ]
+  },
+  "canada": {
+   "reviewed": "44e99f0e82680c8adcaa968ecbbd77e574fc92eeca341a37a09698db278d7b20",
+   "items": [
+    {
+     "id": "passport",
+     "text": "Valid passport",
+     "detail": "Valid for at least 6 months from the day you plan to travel.",
+     "from": [
+      "at least 6 months from the date you plan to travel"
+     ]
+    },
+    {
+     "id": "passportcopy",
+     "text": "Clear colour copy of the passport",
+     "detail": "The page with your birth date and country, and every page with a stamp, visa or marking.",
+     "from": [
+      "the page that shows your birth date",
+      "any pages with stamps, visas or markings"
+     ]
+    },
+    {
+     "id": "portal",
+     "text": "Everything on your personal checklist in the online portal",
+     "detail": "You get it when you apply online. It decides, not this list.",
+     "from": [
+      "personalized document checklist in the portal"
+     ]
+    },
+    {
+     "id": "consent",
+     "text": "Letter that allows the child to travel to Canada",
+     "detail": "Other documents can be needed too, depending on who travels along.",
+     "from": [
+      "a letter that authorizes a minor child",
+      "whether the minor child travels alone or not"
+     ],
+     "if": {
+      "age": [
+       "alone",
+       "one"
+      ]
+     }
+    },
+    {
+     "id": "residence",
+     "text": "Proof of your legal status in Egypt",
+     "from": [
+      "proof of legal status in your country or territory of residence"
+     ],
+     "if": {
+      "citizen": [
+       "other"
+      ]
+     }
+    },
+    {
+     "id": "history",
+     "text": "Proof of earlier trips",
+     "detail": "Passports and visas of the last 10 years, or entry and exit stamps.",
+     "from": [
+      "used within the last 10 years"
+     ],
+     "optional": true
+    },
+    {
+     "id": "trip",
+     "text": "Itinerary",
+     "detail": "Flight details, where you will stay, or the registration for an event.",
+     "from": [
+      "flight details",
+      "proof of accommodation"
+     ],
+     "optional": true
+    },
+    {
+     "id": "bank",
+     "text": "Bank statements of at least 6 months",
+     "detail": "With the bank’s contact details, your name and address, and the balances.",
+     "from": [
+      "At least 6 months of account details"
+     ],
+     "optional": true
+    }
+   ]
+  },
+  "united-kingdom": {
+   "reviewed": "cade44d444797b4869d8037b0303e507033720cb9d886c530147fcfab9ce374d",
+   "items": [
+    {
+     "id": "passport",
+     "text": "Valid passport",
+     "from": [
+      "You must provide a valid passport"
+     ]
+    },
+    {
+     "id": "job",
+     "text": "Letter from your employer",
+     "detail": "On company paper, with your role, salary and how long you have worked there.",
+     "from": [
+      "a letter from your employer on company headed paper"
+     ],
+     "optional": true,
+     "if": {
+      "work": [
+       "employed"
+      ]
+     }
+    },
+    {
+     "id": "company",
+     "text": "Business registration or recent invoices",
+     "from": [
+      "business registration documents or recent invoices"
+     ],
+     "optional": true,
+     "if": {
+      "work": [
+       "owner"
+      ]
+     }
+    },
+    {
+     "id": "school",
+     "text": "Letter from your school or university",
+     "detail": "On its own paper, confirming your enrolment and leave.",
+     "from": [
+      "confirming your enrolment and leave of absence"
+     ],
+     "optional": true,
+     "if": {
+      "work": [
+       "student"
+      ]
+     }
+    },
+    {
+     "id": "money",
+     "text": "Proof that you can pay for the trip",
+     "detail": "For example bank statements that show where the money comes from.",
+     "from": [
+      "bank statements which detail the origin of the funds"
+     ],
+     "optional": true
+    },
+    {
+     "id": "plans",
+     "text": "Details of what you will do in the UK",
+     "from": [
+      "details of the activity that you will be doing in the UK"
+     ],
+     "optional": true
+    },
+    {
+     "id": "history",
+     "text": "Copies of previous passports that show earlier trips",
+     "from": [
+      "copies of previous passports showing evidence of travel"
+     ],
+     "optional": true
+    },
+    {
+     "id": "sponsor",
+     "text": "Proof about the person who pays",
+     "detail": "What they pay for, that they can afford it, and how you know each other.",
+     "from": [
+      "what support is being provided",
+      "enough funds to adequately support themselves",
+      "the relationship between you and the sponsor"
+     ],
+     "optional": true,
+     "if": {
+      "payer": [
+       "other"
+      ]
+     }
+    },
+    {
+     "id": "residence",
+     "text": "Proof of legal residence in Egypt",
+     "from": [
+      "confirmation of legal residence"
+     ],
+     "optional": true,
+     "if": {
+      "citizen": [
+       "other"
+      ]
+     }
+    },
+    {
+     "id": "birth",
+     "text": "Birth certificate or adoption papers",
+     "detail": "Shows who your parents or guardians are.",
+     "from": [
+      "for example a birth certificate or adoption papers"
+     ],
+     "if": {
+      "age": [
+       "alone",
+       "one",
+       "both"
+      ]
+     }
+    },
+    {
+     "id": "parents",
+     "text": "Copy of the photo page of a parent’s passport",
+     "detail": "With their signature and passport number. Not needed if they apply for a visa too.",
+     "from": [
+      "a copy of the photo page of at least 1 parent’s or guardian’s passport"
+     ],
+     "if": {
+      "age": [
+       "alone",
+       "one",
+       "both"
+      ]
+     }
+    },
+    {
+     "id": "consent",
+     "text": "Signed letter from a parent or guardian",
+     "detail": "That they agree, who you travel with and how, and who looks after you there.",
+     "from": [
+      "a signed letter from your parent or guardian"
+     ],
+     "if": {
+      "age": [
+       "alone"
+      ]
+     }
+    },
+    {
+     "id": "translate",
+     "text": "Full translations of everything not in English",
+     "detail": "Each with the translator’s name, signature, contact details, the date, and a line that it is accurate.",
+     "from": [
+      "it must be accompanied by a full translation"
+     ]
+    }
+   ]
+  },
+  "australia": {
+   "reviewed": "7fb2b4ae47cb626111691d754c5ddcdc5373fdaf44c44f49144f6e832cce3ff1",
+   "items": [
+    {
+     "id": "passportcopy",
+     "text": "Passport pages with your photo, details and dates",
+     "from": [
+      "pages of your current passport showing your photo"
+     ]
+    },
+    {
+     "id": "id",
+     "text": "National identity card",
+     "from": [
+      "a national identity card, if you have one"
+     ],
+     "only": "you have one"
+    },
+    {
+     "id": "name",
+     "text": "Proof of your name change",
+     "detail": "For example a marriage or divorce certificate.",
+     "from": [
+      "proof of change of name, if applicable"
+     ],
+     "only": "you had another name before"
+    },
+    {
+     "id": "bank",
+     "text": "Proof of enough money",
+     "detail": "For example detailed bank statements of 3 months, pay slips or tax records.",
+     "from": [
+      "itemised personal bank statements for a 3 month period"
+     ],
+     "optional": true
+    },
+    {
+     "id": "plans",
+     "text": "Your plans in Australia",
+     "from": [
+      "your plans while in Australia"
+     ],
+     "optional": true
+    },
+    {
+     "id": "job",
+     "text": "Letter from your employer",
+     "detail": "That you plan to return to your job.",
+     "from": [
+      "stating you plan to return to your job"
+     ],
+     "optional": true,
+     "if": {
+      "work": [
+       "employed"
+      ]
+     }
+    },
+    {
+     "id": "school",
+     "text": "Proof that you study in your home country",
+     "from": [
+      "proof that you study at a school, college or university"
+     ],
+     "optional": true,
+     "if": {
+      "work": [
+       "student"
+      ]
+     }
+    },
+    {
+     "id": "ties",
+     "text": "Other reasons to return home",
+     "detail": "For example close family, or a house you own.",
+     "from": [
+      "proof that you have immediate family members"
+     ],
+     "optional": true
+    },
+    {
+     "id": "invite",
+     "text": "Invitation letter",
+     "detail": "How you know each other, why you visit and for how long.",
+     "from": [
+      "a letter from your relative or friend in Australia"
+     ],
+     "optional": true,
+     "only": "you visit someone there"
+    },
+    {
+     "id": "sponsor",
+     "text": "Proof that the person who pays has the money",
+     "from": [
+      "provide proof of their funds"
+     ],
+     "if": {
+      "payer": [
+       "other"
+      ]
+     }
+    },
+    {
+     "id": "birth",
+     "text": "Copy of the birth certificate with both parents’ names",
+     "detail": "The official page lists what else is accepted.",
+     "from": [
+      "birth certificate showing the names of both parents"
+     ],
+     "if": {
+      "age": [
+       "alone",
+       "one",
+       "both"
+      ]
+     }
+    },
+    {
+     "id": "guardian",
+     "text": "Proof of guardianship",
+     "detail": "Adoption papers or a court order.",
+     "from": [
+      "proof of their legal guardianship"
+     ],
+     "only": "a guardian who is not your parent is responsible for you",
+     "if": {
+      "age": [
+       "alone",
+       "one",
+       "both"
+      ]
+     }
+    },
+    {
+     "id": "consent",
+     "text": "Form 1229, or a signed declaration, from everyone responsible for the child who stays behind",
+     "detail": "With a passport or driving licence of each person who signs.",
+     "from": [
+      "Form 1229 - Consent form",
+      "a statutory declaration giving their consent"
+     ],
+     "if": {
+      "age": [
+       "alone",
+       "one"
+      ]
+     }
+    },
+    {
+     "id": "host",
+     "text": "Form 1257, signed by the person the child stays with",
+     "from": [
+      "Form 1257 - Undertaking declaration"
+     ],
+     "only": "the child does not stay with a relative or guardian",
+     "if": {
+      "age": [
+       "alone"
+      ]
+     }
+    },
+    {
+     "id": "translate",
+     "text": "English translations of everything else",
+     "detail": "Upload the original too. Outside Australia the translator does not need a licence, but has to add name, address, phone number and qualifications in English.",
+     "from": [
+      "Have all non-English documents translated",
+      "Translators outside Australia do not have to be accredited"
+     ]
+    }
+   ]
+  }
+ }
+}

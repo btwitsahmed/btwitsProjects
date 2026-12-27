@@ -26,9 +26,9 @@ Its founder also complains about checklists that change without notice. Safarny 
 | | What | Why | Size |
 | --- | --- | --- | --- |
 | 1 | Ask 10 people who applied from Egypt what went wrong and what they paid for | Everything below is a guess until then | S |
-| 2 | Checklist you can tick, that remembers where you were | The data is there. A reason to come back and to have an account | M |
-| 3 | Ask three questions first (employed, own a business or student; first visa or not; paying yourself or not) and show only what applies | The official lists mix everyone together | M |
-| 4 | "This list changed on 3 March: bank statement now 6 months" and an email about it | Nobody has to trust us, the official source is linked. Needs the weekly scrape and an email service | M |
+| 2 | Done: a checklist you can tick, that remembers where you were | See `checklist.php` | |
+| 3 | Done: questions that hide what does not apply | Part of the checklist | |
+| 4 | "This list changed on 3 March: bank statement now 6 months" and an email about it | Nobody has to trust us, the official source is linked. The scraper already prints what changed, and the checklist warns. Still needed: the weekly scrape, a page with the changes, and an email service | M |
 | 5 | Arabic, written by a person, starting with the checklists | Veeza has it. Without it we lose most of Egypt | L |
 | 6 | For each document: what it is, where in Egypt to get it, how long it takes, what it costs, a sample | The "exact format" problem. Has to be researched by hand, which is why it is hard to copy | L |
 | 7 | Timeline: enter the travel date, get the dates to start each document and book | Simple dates, very useful | S |
@@ -109,7 +109,7 @@ The payment page works through Paymob. Still to do:
 
 | What | Size |
 | --- | --- |
-| Put the header and footer in one file. They are copied into every page, so each change is made many times | S |
+| Use `includes/header.php` and `includes/footer.php` on every page. Only the country pages and checklists do so far. The rest have their own copy, so each change is made many times | S |
 | Add automatic tests that run on every push, starting with login and payment | M |
 | Look through `old/`, then delete it. Git keeps the history | S |
 | Shrink `media/`. It holds about 150 MB, mostly video, which is slow on a phone | S |

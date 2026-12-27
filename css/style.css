@@ -560,3 +560,4 @@ footer { box-sizing: border-box; }
     .countries .flag span { width: 32px; }
     .countries .flag h3 { font-size: 0.875rem; margin: 0; padding: 0; }
 }
+.experience td a.open-checklist { display: inline-block; padding: 10px 20px; border-radius: 6px; background: #007a7e; color: #fff; font-weight: 600; text-decoration: none; }

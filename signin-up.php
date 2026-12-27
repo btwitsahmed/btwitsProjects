@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/includes/session.php';
+require_once __DIR__ . '/includes/checklists.php';
 $message = flash();
 $signup = $_SESSION['signup'] ?? null; // what they typed, when sign-up was refused
 unset($_SESSION['signup']);
@@ -42,6 +42,16 @@ unset($_SESSION['signup']);
         <p>You're signed in as <?= e($_SESSION['username']) ?>.</p>
         <button>Sign Out</button>
     </form>
+<?php if ($lists = saved_checklists()): ?>
+    <div class="signed-in my-lists">
+        <h2>Your checklists</h2>
+        <ul>
+<?php foreach ($lists as $slug => $list): ?>
+            <li><a href="checklist.php?name=<?= e($slug) ?>"><?= e($list['name']) ?></a> <?= $list['ready'] ?> of <?= $list['total'] ?> ready</li>
+<?php endforeach ?>
+        </ul>
+    </div>
+<?php endif ?>
 <?php else: ?>
 
     <!-- Sign in/Sign up Form -->

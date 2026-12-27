@@ -1,0 +1,36 @@
+/* The menu floats above the page, so leave room for it */
+.checklist { max-width: 720px; margin: 0 auto; padding: 130px 20px 40px; text-align: left; }
+.checklist label, .checklist p { text-align: left; }
+.checklist a { color: #00676b; }
+.checklist h1 { margin: 16px 0 24px; font-size: 1.75rem; line-height: 1.25; }
+.checklist .warning { padding: 12px 16px; border-radius: 8px; background: #fff4d6; }
+
+.questions { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.questions label { display: grid; gap: 4px; font-weight: 500; }
+.questions select { width: 100%; padding: 10px 12px; border: 1px solid #8a8a8a; border-radius: 6px; background: #fff; font: inherit; }
+
+.progress { margin: 32px 0 0; font-size: 1.1rem; }
+.progress span[role] { margin-left: 8px; font-size: 0.875rem; color: #555; }
+.hint { margin: 4px 0 8px; color: #555; }
+
+.items { margin: 0; padding: 0; list-style: none; }
+.items li { border-top: 1px solid #ddd; break-inside: avoid; }
+.items li label { display: flex; gap: 14px; padding: 14px 0; cursor: pointer; }
+.items input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: #007a7e; }
+.items .name { font-weight: 600; }
+.items input:checked + span .name { color: #666; text-decoration: line-through; }
+.items .tag { margin-left: 6px; font-size: 0.8125rem; color: #555; }
+.items .detail, .items .only, .items .lost { display: block; font-size: 0.9375rem; color: #444; }
+.items .only { color: #00676b; }
+.items .lost { color: #8c1d13; }
+
+.save, .print { padding: 10px 24px; border: 1px solid #007a7e; border-radius: 6px; background: #007a7e; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.print { background: #fff; color: #00676b; }
+.saves-itself .save { display: none; }
+.keep { margin: 24px 0; padding: 12px 16px; border-radius: 8px; background: #e6f4f4; }
+.checklist .source { margin-top: 24px; font-size: 0.875rem; color: #555; }
+
+@media print {
+    header, footer, .questions, .hint, .keep, .print, .save, .back, .progress { display: none !important; }
+    .checklist { padding: 0; max-width: none; }
+}

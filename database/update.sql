@@ -85,6 +85,16 @@ CREATE TABLE IF NOT EXISTS `payment` (
   KEY `account_id` (`account_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+-- What a customer ticked and answered for one country, as JSON.
+CREATE TABLE IF NOT EXISTS `checklist` (
+  `account_id` int(11) NOT NULL,
+  `country` varchar(50) NOT NULL,
+  `state` text NOT NULL,
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`account_id`, `country`),
+  FOREIGN KEY (`account_id`) REFERENCES `account` (`account_id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 SET FOREIGN_KEY_CHECKS = 1;
 
 ALTER TABLE `account` ADD UNIQUE INDEX IF NOT EXISTS `username` (`username`);

@@ -498,3 +498,8 @@ header .btn01 { position: static; margin-left: 12px; }
     .sign-up-container form { height: auto; }
 }
 .overlay-panel button { color: #fff; }
+.my-lists { margin-top: 20px; margin-bottom: 40px; text-align: left; }
+.my-lists h2 { margin: 0 0 8px; font-size: 1.1rem; }
+.my-lists ul { margin: 0; padding: 0; list-style: none; }
+.my-lists li { padding: 8px 0; }
+.my-lists a { color: #00676b; font-size: 1rem; text-decoration: underline; }

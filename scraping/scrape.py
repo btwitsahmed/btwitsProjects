@@ -6,7 +6,12 @@
 
 The website reads the saved files, so visitors never wait for an embassy's site.
 When a page fails or looks wrong, the last good file is kept and the reason is printed.
+
+When an official list changes, the difference is printed. The tick lists in checklists.json are written by hand, so
+compare them, correct them, and then copy the printed number into "reviewed". Until then the site warns visitors.
 """
+import difflib
+import hashlib
 import json
 import re
 import sys
@@ -171,12 +176,21 @@ def scrape(country):
         raise ScrapeError(f"could not open the page: {error}") from error
     # Bytes, not response.text: requests guesses the wrong encoding when a site does not state one.
     blocks = parse(response.content, source)
+    file = DATA / f"{country}.json"
+    lines = [b["text"] for b in blocks]
+    before = [b["text"] for b in json.loads(file.read_text(encoding="utf-8"))["blocks"]] if file.exists() else lines
+    changes = [x for x in difflib.unified_diff(before, lines, lineterm="", n=0) if not re.match(r"---|\+\+\+|@@", x)]
+    # includes/checklists.php calculates the same number.
+    number = hashlib.sha256("\n".join(lines).encode()).hexdigest()
+    checklist = json.loads((HERE.parent / "checklists.json").read_text(encoding="utf-8"))["lists"].get(country)
+    if checklist and checklist["reviewed"] != number:
+        changes.append(f'Review checklists.json, then set "reviewed" of {country} to {number}')
     result = {"url": source["url"], "checked": date.today().isoformat(), "blocks": blocks}
     DATA.mkdir(exist_ok=True)
     temporary = DATA / f"{country}.tmp"
     temporary.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
-    temporary.replace(DATA / f"{country}.json")
-    return len(blocks)
+    temporary.replace(file)
+    return len(blocks), changes
 
 
 def main():
@@ -189,7 +203,10 @@ def main():
         jobs = {country: pool.submit(scrape, country) for country in countries}
     for country, job in jobs.items():
         try:
-            print(f"{country}: saved {job.result()} lines")
+            count, changes = job.result()
+            print(f"{country}: saved {count} lines")
+            for change in changes:
+                print(f"    {change}")
         except ScrapeError as error:
             failed = True
             old = "kept the last good copy" if (DATA / f"{country}.json").exists() else "nothing saved yet"

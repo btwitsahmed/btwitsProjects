@@ -17,6 +17,14 @@ Before the site goes online, give the database its own user and password, put th
 
 What comes next is in [FUTURE_PLANS.md](FUTURE_PLANS.md).
 
+## Checklists
+
+`checklists.json` holds the tick lists. They are written by hand, because official pages mix rules for everyone and even list documents that are not accepted.
+
+- `from` quotes the official words behind an item. When those words disappear, the item says so.
+- `if` shows an item only to the people it is for, and `only` explains when it is needed.
+- When an official list changes, the scraper prints the difference and the checklist warns visitors. Correct the items, then copy the printed number into `reviewed`.
+
 ## Sign in with Google
 
 Until this is set up, the Google button says that it is not open yet.
@@ -51,6 +59,7 @@ Refund in Paymob's dashboard. Any refund, even a partial one, ends Premium here.
 | `scraping/` | `sources.json` lists the official sites, `scrape.py` reads them, `data/` holds the results |
 | `signin-up.php` | Sign-in and sign-up forms. `loginuser.php`, `insertuser1.php` and `logout.php` handle them |
 | `google-login.php` | Starts a Google sign-in. Google returns to `google-callback.php`, and `google-finish.php` asks new customers for a username |
+| `checklist.php` | The tick list for one country. The code is in `includes/checklists.php` |
 | `payment.php` | Starts a payment. Paymob reports to `payment_callback.php`, and customers return to `payment_result.php` |
 | `includes/` | Settings, database connection, sessions, form protection and payments |
 | `admin/` | Admin pages. `tables.php` lists what admins can edit, `manage.php` does the work |
