@@ -89,8 +89,9 @@ function check_login(string $table): ?array
 
     $row = first_row("SELECT * FROM `$table` WHERE username = ?", [$username]);
     // Without a match, check a dummy hash anyway. Otherwise the faster answer would reveal which usernames exist.
-    $hash = $row['password'] ?? '$2y$10$.7tZk5OPuvkreNa9wnG4oeTsWTyJiq0Io6UFdoR4wDmNGakpx2w1a';
-    if (!password_verify($password, $hash) || !$row) {
+    // Accounts made with Google have an empty password, and those never match.
+    $hash = ($row['password'] ?? '') ?: '$2y$10$.7tZk5OPuvkreNa9wnG4oeTsWTyJiq0Io6UFdoR4wDmNGakpx2w1a';
+    if (!password_verify($password, $hash) || !$row || $row['password'] === '') {
         query('INSERT INTO login_attempt (who) VALUES (?)', [$who]);
         flash('Wrong username or password.');
         return null;

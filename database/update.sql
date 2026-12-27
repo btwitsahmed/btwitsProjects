@@ -56,6 +56,20 @@ CREATE TABLE IF NOT EXISTS `login_attempt` (
   KEY `who` (`who`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+-- Customers who come through Google only give a name and an email, so the rest can be empty.
+ALTER TABLE `user` MODIFY `user_gender` tinyint(1) NULL;
+
+-- Which Google account belongs to which customer. Deleting the account deletes this too.
+CREATE TABLE IF NOT EXISTS `social_login` (
+  `social_id` int(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `provider` varchar(20) NOT NULL,
+  `provider_id` varchar(255) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `account_id` int(11) NOT NULL,
+  UNIQUE KEY `person` (`provider`, `provider_id`),
+  UNIQUE KEY `one_each` (`provider`, `account_id`),
+  FOREIGN KEY (`account_id`) REFERENCES `account` (`account_id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 -- One row per payment that was started. Card details are never here: only Paymob sees them.
 CREATE TABLE IF NOT EXISTS `payment` (
   `payment_id` int(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,

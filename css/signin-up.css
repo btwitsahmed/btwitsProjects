@@ -486,3 +486,15 @@ header .btn01 { position: static; margin-left: 12px; }
 .signed-in { height: auto; margin-top: 160px; padding: 24px; }
 .signed-in p { margin: 0 0 16px; }
 .signed-in button { padding: 10px 24px; border: none; border-radius: 20px; background: var(--grad-clr2); color: #fff; font-weight: 600; cursor: pointer; }
+
+/* Colours and logo follow Google's rules for its sign-in button */
+.google { display: inline-flex; align-items: center; gap: 10px; height: 40px; margin-top: 16px; padding: 0 16px; border: 1px solid #747775; border-radius: 20px; background: #fff; color: #1f1f1f; font-weight: 500; }
+.google:hover { background: #f2f2f2; }
+.google + .social-container { margin: 12px 0; }
+
+/* The sign-up form is taller than its box. Start at the top and scroll, or the title and Google button are cut off */
+@media (min-width: 901px) {
+    .sign-up-container { padding: 32px 40px; }
+    .sign-up-container form { height: auto; }
+}
+.overlay-panel button { color: #fff; }

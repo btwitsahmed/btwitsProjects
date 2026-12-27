@@ -1,6 +1,47 @@
 # Future plans
 
-In the order I would do them. Sizes: S is an evening, M is a few evenings, L is a few weeks.
+Sizes: S is an evening, M is a few evenings, L is a few weeks.
+
+## 0. Where Safarny can win
+
+The closest competitor is [Veeza AI](https://www.veeza.ai/en), an Egyptian startup. This is what its own site and [an interview with its founder](https://enterpriseam.com/egypt/2026/08/10/one-egyptian-founder-and-ai-enthusiast-is-out-to-fix-the-broken-visa-process-plaguing-residents-of-the-global-south/) said in December 2026. Check again before relying on it.
+
+| | Veeza | Safarny today |
+| --- | --- | --- |
+| Does | Fills in the forms, checks documents, books the appointment | Shows official requirements for 17 countries |
+| People | An expert reviews each file | None |
+| Price | About EGP 1,500 to 4,000 a person, plus visa centre and embassy fees | Free. Premium is EGP 200 and has nothing in it yet |
+| Backing | Y Combinator, Fall 2026 | None |
+| Languages | English and Arabic | English |
+| Contact | WhatsApp and voice | A form that does not send |
+
+**Do not copy it.** Booking and expert review need staff, money and responsibility for other people's passports. Safarny would be a worse Veeza.
+
+**Serve the people who apply by themselves.** Veeza's own Sweden page says that anyone can apply for free, "and plenty of people do", and that the hard parts are the exact format of each document and finding an appointment. The first one is a problem Safarny can solve, for free or for EGP 200, without holding a single passport.
+
+Its founder also complains about checklists that change without notice. Safarny already copies the official lists with their date, so it can notice when they change. I did not find a page on Veeza's site that offers this, but I did not see all of it.
+
+### What to build, in this order
+
+| | What | Why | Size |
+| --- | --- | --- | --- |
+| 1 | Ask 10 people who applied from Egypt what went wrong and what they paid for | Everything below is a guess until then | S |
+| 2 | Checklist you can tick, that remembers where you were | The data is there. A reason to come back and to have an account | M |
+| 3 | Ask three questions first (employed, own a business or student; first visa or not; paying yourself or not) and show only what applies | The official lists mix everyone together | M |
+| 4 | "This list changed on 3 March: bank statement now 6 months" and an email about it | Nobody has to trust us, the official source is linked. Needs the weekly scrape and an email service | M |
+| 5 | Arabic, written by a person, starting with the checklists | Veeza has it. Without it we lose most of Egypt | L |
+| 6 | For each document: what it is, where in Egypt to get it, how long it takes, what it costs, a sample | The "exact format" problem. Has to be researched by hand, which is why it is hard to copy | L |
+| 7 | Timeline: enter the travel date, get the dates to start each document and book | Simple dates, very useful | S |
+
+**What Premium could be:** 2, 4 and 7 for one trip, with a printable file and reminders. Keep the official requirements free, because they bring the visitors.
+
+**Where AI helps:** explaining a requirement in plain Egyptian Arabic, always next to the official text. **Where it does not, yet:** checking uploaded passports and bank statements. A wrong "looks fine" can cost someone their trip, and holding those files is a big responsibility.
+
+**Leave appointments alone.** Watching the booking sites automatically can break their rules and get customers blocked. Link to the official booking page.
+
+**Never promise a visa.** Around 54,000 applications by Egyptians did not end in a visa in 2025, according to [Les Afriques](https://lesafriques.com/en/2026/11/schengen-visa-rejection-rates-for-african-countries-2025-rankings/), which used the European Commission's numbers.
+
+**Know if it works:** count how many people open a checklist, tick at least five items, and come back within a week. Visitors alone say little.
 
 ## 1. Before the site goes online
 
@@ -35,19 +76,15 @@ The link is on the sign-in page and does nothing yet.
 
 Emails are not unique today: two accounts can share one. Fix that first, and confirm addresses at sign-up with the same kind of link.
 
-## 3. Sign in with Google, Facebook and LinkedIn (M for Google, S for each one after)
+## 3. Sign in with Facebook and LinkedIn (S each)
 
-The buttons are on the page and do nothing yet. All three work the same way:
+Google is built (`includes/google.php`), but was only tested against a stand-in. Try it with real keys first. The other two buttons are on the page and do nothing yet. They follow the same steps, and the table `social_login` already has a column for the provider:
 
-1. Register the site with the provider. You get a client id and a secret, which go in `config.local.php`.
-2. The button sends the customer to the provider with a random `state` value kept in the session.
-3. The provider sends them back with a code. Check `state`, then exchange the code for their id, name and email, server to server.
-4. Add a table `social_login`: provider, the provider's user id, account. Look customers up by that id, never by name.
-5. If the email already has an account, ask for that account's password once before linking the two. Otherwise someone could take over an account through an email they do not own.
+1. Register the site with the provider and put the id and secret in `config.local.php`.
+2. Copy the Google files and change the addresses. Read each provider's current documentation first: Facebook does not work exactly like Google.
+3. Move the parts they share into one file, instead of having three copies.
 
-Use a library, `league/oauth2-client`, instead of writing the exchange by hand. Start with Google: most people have it. Facebook can require a review of your app. LinkedIn is for work, so ask whether travellers need it at all.
-
-These customers have no username, password, phone or address, so sign-up needs a short "complete your profile" step.
+Facebook can require a review of your app. LinkedIn is for work, so ask whether travellers need it at all.
 
 ## 4. Payments, the next steps
 
@@ -60,15 +97,12 @@ The payment page works through Paymob. Still to do:
 | Email a receipt. Ask an accountant about invoices and tax | S |
 | Ask Paymob about payments that stay "pending", in case one of its messages is lost | M |
 
-## 5. Make it more useful
+## 5. The visa data
 
 | What | Size |
 | --- | --- |
 | Thailand: run `python scraping/scrape.py thailand` from a home connection. The embassy refused the server used so far | S |
 | Run the scraper weekly and get a message when a source fails | S |
-| Show what changed since the last copy. This is the feature a visa site could be known for | M |
-| Printable checklist per country, saved in the account | M |
-| Arabic version. Most customers apply in Egypt | L |
 | More countries, starting with those that publish a page for Egyptians | S each |
 
 ## 6. Upkeep

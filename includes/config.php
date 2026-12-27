@@ -15,6 +15,7 @@ function config(string $name): mixed
             'name' => 'safarnydb',
             'site_url' => '',
             'paymob' => null,
+            'google' => null,
         ];
     }
     return $config[$name];

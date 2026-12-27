@@ -17,6 +17,17 @@ Before the site goes online, give the database its own user and password, put th
 
 What comes next is in [FUTURE_PLANS.md](FUTURE_PLANS.md).
 
+## Sign in with Google
+
+Until this is set up, the Google button says that it is not open yet.
+
+1. In the [Google Cloud console](https://console.cloud.google.com), make a project and fill in the consent screen. While it is in testing, add your own address as a test user.
+2. Create an OAuth client of the type Web application. As redirect address, enter your `site_url` followed by `/google-callback.php`, for example `http://localhost/safarny/google-callback.php`. It has to match exactly.
+3. Copy `config.example.php` to `config.local.php` and fill in `site_url` and the `google` part.
+4. Open the site through the same address as `site_url`. With `127.0.0.1` instead of `localhost`, the sign-in is forgotten halfway.
+
+Online, Google only accepts an `https://` address.
+
 ## Payments
 
 Premium is paid through [Paymob](https://paymob.com). Customers type their card on Paymob's page, never on this site. Until it is set up, `payment.php` says that payments are not open yet.
@@ -39,6 +50,7 @@ Refund in Paymob's dashboard. Any refund, even a partial one, ends Premium here.
 | `visa_requirements.php` | Prints the saved requirements |
 | `scraping/` | `sources.json` lists the official sites, `scrape.py` reads them, `data/` holds the results |
 | `signin-up.php` | Sign-in and sign-up forms. `loginuser.php`, `insertuser1.php` and `logout.php` handle them |
+| `google-login.php` | Starts a Google sign-in. Google returns to `google-callback.php`, and `google-finish.php` asks new customers for a username |
 | `payment.php` | Starts a payment. Paymob reports to `payment_callback.php`, and customers return to `payment_result.php` |
 | `includes/` | Settings, database connection, sessions, form protection and payments |
 | `admin/` | Admin pages. `tables.php` lists what admins can edit, `manage.php` does the work |

@@ -60,3 +60,4 @@ input {
 .btn:hover { background: #00676b; }
 .problem { margin-top: 16px; padding: 12px; border-radius: 6px; background: #fdecea; color: #8c1d13; }
 .small { font-size: 0.875rem; color: #555; }
+summary { margin-top: 24px; color: #00676b; cursor: pointer; }

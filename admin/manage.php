@@ -143,7 +143,7 @@ function show_fields(array $fields, bool $required): void
             <table>
                 <tr><th>ID</th><?php foreach ($shown as [$label]): ?><th><?= e($label) ?></th><?php endforeach ?></tr>
 <?php foreach ($rows as $row): ?>
-                <tr><td><?= e($row[$id]) ?></td><?php foreach ($shown as $column => [, $kind]): ?><td><?= e($kind === 'gender' ? ($row[$column] ? 'Female' : 'Male') : $row[$column]) ?></td><?php endforeach ?></tr>
+                <tr><td><?= e($row[$id]) ?></td><?php foreach ($shown as $column => [, $kind]): ?><td><?= e($kind === 'gender' ? (match ($row[$column]) { null => '', 0 => 'Male', default => 'Female' }) : $row[$column]) ?></td><?php endforeach ?></tr>
 <?php endforeach ?>
             </table>
 <?php if (!$rows): ?>
