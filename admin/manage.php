@@ -9,6 +9,7 @@ if (!isset($tables[$key])) {
     exit('There is no such table.');
 }
 ['title' => $title, 'one' => $one, 'table' => $table, 'id' => $id, 'fields' => $fields] = $tables[$key];
+$read_only = $tables[$key]['read_only'] ?? false;
 
 /** Returns what is wrong with a value, or null. */
 function field_problem(string $label, string $kind, string $value): ?string
@@ -83,6 +84,10 @@ function save(string $table, string $id, string $one, array $fields): string
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     require_own_form();
+    if ($read_only) {
+        http_response_code(403);
+        exit('This table can only be read.');
+    }
     try {
         flash(save($table, $id, $one, $fields));
     } catch (mysqli_sql_exception $error) {
@@ -148,6 +153,7 @@ function show_fields(array $fields, bool $required): void
 <?php endif ?>
         </div>
 
+<?php if (!$read_only): ?>
         <form method="post">
             <h2>Add <?= e($one) ?></h2>
             <?= form_token() ?>
@@ -179,6 +185,7 @@ function show_fields(array $fields, bool $required): void
             <label>ID to delete<input type="number" name="id" min="0" required></label>
             <button type="submit">Delete <?= e($one) ?></button>
         </form>
+<?php endif ?>
     </div>
 </body>
 </html>

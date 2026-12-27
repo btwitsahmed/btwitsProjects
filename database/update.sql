@@ -56,6 +56,21 @@ CREATE TABLE IF NOT EXISTS `login_attempt` (
   KEY `who` (`who`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+-- One row per payment that was started. Card details are never here: only Paymob sees them.
+CREATE TABLE IF NOT EXISTS `payment` (
+  `payment_id` int(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `account_id` int(11) NOT NULL,
+  `reference` char(32) NOT NULL UNIQUE,
+  `paymob_order_id` varchar(64) NULL UNIQUE,
+  `transaction_id` varchar(64) NULL,
+  `amount_cents` int(11) NOT NULL,
+  `currency` char(3) NOT NULL,
+  `status` enum('pending','paid','failed','refunded') NOT NULL DEFAULT 'pending',
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `paid_at` datetime NULL,
+  KEY `account_id` (`account_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 SET FOREIGN_KEY_CHECKS = 1;
 
 ALTER TABLE `account` ADD UNIQUE INDEX IF NOT EXISTS `username` (`username`);

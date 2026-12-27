@@ -70,4 +70,15 @@ return [
     'visa_type' => ['title' => 'Visa Types', 'one' => 'visa type', 'table' => 'visa_types', 'id' => 'visatype_id', 'fields' => [
         'visatype_name' => ['Name', 'text'],
     ]],
+    // Only Paymob's signed messages may change a payment, so admins can look but not edit. Refund in Paymob's dashboard.
+    'payment' => ['title' => 'Payments', 'one' => 'payment', 'table' => 'payment', 'id' => 'payment_id', 'read_only' => true, 'fields' => [
+        'account_id' => ['Account ID', 'number'],
+        'amount_cents' => ['Amount in cents', 'number'],
+        'currency' => ['Currency', 'text'],
+        'status' => ['Status', 'text'],
+        'paymob_order_id' => ['Paymob order', 'text'],
+        'transaction_id' => ['Paymob transaction', 'text'],
+        'created_at' => ['Started', 'text'],
+        'paid_at' => ['Paid', 'text'],
+    ]],
 ];

@@ -15,7 +15,7 @@ $tables = require __DIR__ . '/tables.php';
         <h1>Admin Dashboard</h1>
         <ul class="dashboard-links">
 <?php foreach ($tables as $key => $table): ?>
-            <li><a href="manage.php?table=<?= e($key) ?>">Manage <?= e($table['title']) ?></a></li>
+            <li><a href="manage.php?table=<?= e($key) ?>"><?= empty($table['read_only']) ? 'Manage' : 'View' ?> <?= e($table['title']) ?></a></li>
 <?php endforeach ?>
         </ul>
         <form action="logout.php" method="post">

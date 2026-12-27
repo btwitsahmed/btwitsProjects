@@ -8,4 +8,4 @@ if (!$account) {
 }
 $_SESSION['user_id'] = $account['user_id'];
 $_SESSION['username'] = $account['username'];
-redirect('index.php');
+redirect(after_login());

@@ -55,4 +55,4 @@ if ($problem) {
 session_regenerate_id(true);
 $_SESSION['user_id'] = $user_id;
 $_SESSION['username'] = $form['username'];
-redirect('index.php');
+redirect(after_login());

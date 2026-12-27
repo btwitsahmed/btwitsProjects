@@ -1,19 +1,14 @@
 <?php
-/**
- * The one place that connects to the database.
- * XAMPP's defaults are used unless config.local.php exists. That file is not in git, so real passwords stay out of it:
- *     <?php return ['host' => 'localhost', 'user' => 'safarny', 'password' => '...', 'name' => 'safarnydb'];
- */
+/** The one place that connects to the database. The settings are in config.php. */
+require_once __DIR__ . '/config.php';
+
 function db(): mysqli
 {
     static $db = null;
     if ($db === null) {
-        $local = __DIR__ . '/../config.local.php';
-        $config = (is_file($local) ? require $local : [])
-            + ['host' => 'localhost', 'user' => 'root', 'password' => '', 'name' => 'safarnydb'];
         mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
         try {
-            $db = new mysqli($config['host'], $config['user'], $config['password'], $config['name']);
+            $db = new mysqli(config('host'), config('user'), config('password'), config('name'));
             $db->set_charset('utf8mb4');
             // Refuse values that do not fit. XAMPP's default cuts them short without saying so.
             $db->query("SET SESSION sql_mode = 'STRICT_ALL_TABLES,NO_ENGINE_SUBSTITUTION'");

@@ -23,6 +23,14 @@ function redirect(string $to): never
     exit;
 }
 
+/** Where to go after signing in: the page that asked for it, or home. Only our own code sets it. */
+function after_login(): string
+{
+    $next = $_SESSION['next'] ?? 'index.php';
+    unset($_SESSION['next']);
+    return $next;
+}
+
 /** One value from the submitted form. Anything that is not text counts as empty. */
 function posted(string $name): string
 {

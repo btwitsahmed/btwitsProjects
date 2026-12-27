@@ -59,6 +59,7 @@
                 <div class="card">
                     <div class="head">
                         <span class="title">Premium</span>
+                        <!-- The amount charged is PREMIUM_CENTS in includes/payments.php. Change both. -->
                         <span class="price">200 EGP</span>
                     </div>
                     <p class="desc">Benefit From Our Premium Plan and Get Exclusive Features.</p>
@@ -82,9 +83,7 @@
                             <span>Representative Physical Escort</span>
                         </li>
                     </ul>
-                    <a  href="Payment.html">
-                    <buttontype="button" class="action">Get Started</button>
-                    </a>
+                    <a href="payment.php" class="action">Get Started</a>
                 </div>
                 <div class="card">
                     <div class="head">
@@ -112,7 +111,7 @@
                             <span>View different places</span>
                         </li>
                     </ul>
-                    <buttontype="button" class="action">Continue</button>
+                    <a href="index.php#cntry" class="action">Continue</a>
                 </div>
             </div>
             
@@ -190,22 +189,6 @@
             
             </div>
            </div>
-            
-            
-            <script>
-                const container = document.getElementById('container');
-                const overlayCon = document.getElementById('overlayCon');
-                const overlayBtn = document.getElementById('overlayBtn');
-        
-                overlayBtn.addEventListener('click', ()=> {
-                    container.classList.toggle('right-panel-active');
-        
-                    overlayBtn.classList.remove('btnScaled');
-                    window.requestAnimationFrame( ()=> {
-                        overlayBtn.classList.add('btnScaled');
-                    })
-                });
-            </script>
             
     
             <script src="script/script.js"></script>

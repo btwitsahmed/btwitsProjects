@@ -64,6 +64,7 @@
   }
   
   .action {
+    text-decoration: none;
     border: none;
     outline: none;
     display: inline-block;

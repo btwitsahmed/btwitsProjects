@@ -13,7 +13,21 @@ It needs PHP 8.1 or newer. The country pages work without a database. Sign-in an
 
 Then sign in at `admin/login.php`.
 
-Before the site goes online, give the database its own user and password, put them in `config.local.php` (see `includes/db.php`), and use HTTPS. The `.htaccess` files that keep visitors out of `database/`, `includes/`, `scraping/` and `old/` only work in Apache, which XAMPP uses.
+Before the site goes online, give the database its own user and password, put them in `config.local.php` (copy `config.example.php`), and use HTTPS. The `.htaccess` files that keep visitors out of `database/`, `includes/`, `scraping/` and `old/` only work in Apache, which XAMPP uses.
+
+What comes next is in [FUTURE_PLANS.md](FUTURE_PLANS.md).
+
+## Payments
+
+Premium is paid through [Paymob](https://paymob.com). Customers type their card on Paymob's page, never on this site. Until it is set up, `payment.php` says that payments are not open yet.
+
+1. Open a Paymob account and switch its dashboard to Test.
+2. Copy `config.example.php` to `config.local.php` and fill in the Test keys, the HMAC secret and the integration ids.
+3. Set `site_url` to an address that Paymob can reach. On your own computer, use ngrok.
+4. Pay with one of [Paymob's test cards](https://developers.paymob.com/paymob-docs/developers/test-credentials). The account becomes Premium, and the payment shows up in the admin pages.
+5. For real payments, replace all of these with the Live values.
+
+Refund in Paymob's dashboard. Any refund, even a partial one, ends Premium here.
 
 ## Where things are
 
@@ -25,7 +39,8 @@ Before the site goes online, give the database its own user and password, put th
 | `visa_requirements.php` | Prints the saved requirements |
 | `scraping/` | `sources.json` lists the official sites, `scrape.py` reads them, `data/` holds the results |
 | `signin-up.php` | Sign-in and sign-up forms. `loginuser.php`, `insertuser1.php` and `logout.php` handle them |
-| `includes/` | Database connection, sessions and form protection |
+| `payment.php` | Starts a payment. Paymob reports to `payment_callback.php`, and customers return to `payment_result.php` |
+| `includes/` | Settings, database connection, sessions, form protection and payments |
 | `admin/` | Admin pages. `tables.php` lists what admins can edit, `manage.php` does the work |
 | `css/`, `script/`, `media/`, `bootstrap/` | Styles, scripts, pictures |
 | `database/` | The database dump |
